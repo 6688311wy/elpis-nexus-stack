@@ -1,16 +1,8 @@
-const Koa = require('koa');
+// 引入elpis-core
+const ElpisCore = require('./elpis-core');
 
-//Koa app实例
-const app = new Koa();
+// 启动项目
+ElpisCore.start({
+    name:"Elpis",
+});
 
-try {
-    const port = process.env.PORT || 8080;
-    const host = process.env.IP || '0.0.0.0';
-
-    app.listen(port, host, () => {
-        console.log(`Server running on port: ${port}`);
-    });
-
-} catch (err) {
-    console.error(err);
-}
