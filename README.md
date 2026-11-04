@@ -1,1 +1,1 @@
-##一个企业级全栈应用框架，通过全栈实现
+##一个企业级全栈应用框架。HTTP 内核已从 Koa 迁移为 NestJS；前端构建器使用 Vite。业务仓（如 elpis-demo）通过 Nest Module 扩展框架能力。

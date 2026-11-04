@@ -11,10 +11,16 @@ const controllerLoader = require('./loader/controller'); //加载控制器
 const serviceLoader = require('./loader/service'); //加载服务
 const configLoader = require('./loader/config'); //加载配置
 const extendLoader = require('./loader/extend'); //加载扩展
-
-
+const console = require('console');
 
 module.exports =  {
+/**
+ * 启动项目
+ * @param { object } options 应用配置
+ * @param { string } options.name 应用名称
+ * @param { string } options.homePage 应用首页
+ */
+
      start(options = {}) {
         
         const app = new Koa(); // Koa app实例
@@ -53,6 +59,15 @@ module.exports =  {
         extendLoader(app);
         console.log(`-- [start] extend done --`);
 
+
+        // 注册全局中间件
+        try {
+            require(`${app.businessPath}${sep}middleware.js`)(app);   // app.use(require('./loader/middleware.js'));
+            console.log(`-- [start] global middleware done --`);
+        } catch (err) {
+            console.log('[exception] there is no middleware file.');
+        }
+
         // 注册路由
         routerLoader(app);
         console.log(`-- [start] router done --`);
@@ -68,7 +83,7 @@ module.exports =  {
             });
 
         } catch (err) {
-            console.error(err);
+            console.log(err);
         }
     }
 }
