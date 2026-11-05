@@ -4,7 +4,10 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "lint": "eslint --quiet --ext js,vue ."
+    "lint": "eslint --quiet --ext js,vue .",
+    "dev": "set _ENV=local&& nodemon ./index.js",
+    "beta": "set _ENV=beta&& node ./index.js",
+    "prod": "set _ENV=production&& node ./index.js"
   },
   "repository": {
     "type": "git",
@@ -80,13 +83,10 @@
     "webpack-hot-middleware": "^2.25.4",
     "webpack-merge": "^4.2.1"
   },
-
   "config": {
     "ghooks": {
       "pre-commit": "npm run lint",
       "commit-msg": "validate-commit-msg"
     }
   }
-
-
 }
