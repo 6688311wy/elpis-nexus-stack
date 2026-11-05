@@ -21,7 +21,7 @@ module.exports = (app) => {
     //读取 app/service/**/**.js  下的所有文件
     //const services = require('./service'); //等于下面的代码
     const servicePath = path.resolve(app.businessPath, `.${sep}service`);
-    const fileList = glob.sync(path.resolve(servicePath, `${sep}**${sep}**.js`));
+    const fileList = glob.sync(path.resolve(servicePath, `.${sep}**${sep}**.js`));
 
     //  遍历所有文件目录，把内容加载到app.services下
     const service = {};

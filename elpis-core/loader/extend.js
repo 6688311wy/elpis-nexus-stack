@@ -20,7 +20,7 @@ module.exports = (app) => {
     //读取 app/extend/**.js  下的所有文件
     //const extends = require('./extend'); //等于下面的代码
     const extendPath = path.resolve(app.businessPath, `.${sep}extend`);
-    const fileList = glob.sync(path.resolve(extendPath, `${sep}**${sep}**.js`));
+    const fileList = glob.sync(path.resolve(extendPath, `.${sep}**${sep}**.js`));
 
     //  遍历所有文件目录，把内容加载到app.extend下
     const extend = {};
