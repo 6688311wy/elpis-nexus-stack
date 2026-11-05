@@ -21,7 +21,7 @@ module.exports = (app) => {
     //读取 app/middleware/**/**.js  下的所有文件
     //const middlewares = require('./middleware'); //等于下面的代码
     const middlewarePath = path.resolve(app.businessPath, `.${sep}middleware`);
-    const fileList = glob.sync(path.resolve(middlewarePath, `${sep}**${sep}**.js`));
+    const fileList = glob.sync(path.resolve(middlewarePath, `.${sep}**${sep}**.js`));
 
     //  遍历所有文件目录，把内容加载到app.middlewares下
     const middlewares = {};
