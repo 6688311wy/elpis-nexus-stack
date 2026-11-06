@@ -1,0 +1,50 @@
+[2026-11-06T15:08:27.320] [INFO] default - 123 [
+  { name: 'project1', desc: 'project1 desc' },
+  { name: 'project2', desc: 'project2 desc' },
+  { name: 'project3', desc: 'project3 desc' }
+]
+[2026-11-06T15:08:39.000] [INFO] default - 123 [
+  { name: 'project1', desc: 'project1 desc' },
+  { name: 'project2', desc: 'project2 desc' },
+  { name: 'project3', desc: 'project3 desc' }
+]
+[2026-11-06T15:09:24.111] [INFO] default - 123 [
+  { name: 'project1', desc: 'project1 desc' },
+  { name: 'project2', desc: 'project2 desc' },
+  { name: 'project3', desc: 'project3 desc' }
+]
+[2026-11-06T15:09:24.837] [INFO] default - 123 [
+  { name: 'project1', desc: 'project1 desc' },
+  { name: 'project2', desc: 'project2 desc' },
+  { name: 'project3', desc: 'project3 desc' }
+]
+[2026-11-06T15:09:25.316] [INFO] default - 123 [
+  { name: 'project1', desc: 'project1 desc' },
+  { name: 'project2', desc: 'project2 desc' },
+  { name: 'project3', desc: 'project3 desc' }
+]
+[2026-11-06T17:13:40.450] [INFO] default - {"cause":{},"isOperational":true}
+[2026-11-06T17:13:40.450] [INFO] default - [-- exception]: OperationalError: template not found: output/enter.page3.tpl
+    at createTemplate (D:\aiAgentCourse\aiProject\elpis\node_modules\nunjucks\src\environment.js:234:15)
+    ... 14 lines matching cause stack trace ...
+    at new Promise (<anonymous>) {
+  cause: Error: template not found: output/enter.page3.tpl
+      at createTemplate (D:\aiAgentCourse\aiProject\elpis\node_modules\nunjucks\src\environment.js:234:15)
+      at next (D:\aiAgentCourse\aiProject\elpis\node_modules\nunjucks\src\lib.js:260:7)
+      at handle (D:\aiAgentCourse\aiProject\elpis\node_modules\nunjucks\src\environment.js:267:11)
+      at D:\aiAgentCourse\aiProject\elpis\node_modules\nunjucks\src\environment.js:276:9
+      at next (D:\aiAgentCourse\aiProject\elpis\node_modules\nunjucks\src\lib.js:258:7)
+      at Object.asyncIter (D:\aiAgentCourse\aiProject\elpis\node_modules\nunjucks\src\lib.js:263:3)
+      at Environment.getTemplate (D:\aiAgentCourse\aiProject\elpis\node_modules\nunjucks\src\environment.js:259:9)
+      at Environment.render (D:\aiAgentCourse\aiProject\elpis\node_modules\nunjucks\src\environment.js:295:10)
+      at Environment.promisified [as renderAsync] (D:\aiAgentCourse\aiProject\elpis\node_modules\bluebird\js\release\promisify.js:223:16)
+      at _callee$ (D:\aiAgentCourse\aiProject\elpis\node_modules\koa-nunjucks-2\compiled.js:109:64)
+      at tryCatch (D:\aiAgentCourse\aiProject\elpis\node_modules\regenerator-runtime\runtime.js:62:40)
+      at Generator.invoke [as _invoke] (D:\aiAgentCourse\aiProject\elpis\node_modules\regenerator-runtime\runtime.js:296:22)
+      at prototype.<computed> [as next] (D:\aiAgentCourse\aiProject\elpis\node_modules\regenerator-runtime\runtime.js:114:21)
+      at step (D:\aiAgentCourse\aiProject\elpis\node_modules\babel-runtime\helpers\asyncToGenerator.js:17:30)
+      at D:\aiAgentCourse\aiProject\elpis\node_modules\babel-runtime\helpers\asyncToGenerator.js:35:14
+      at new Promise (<anonymous>),
+  isOperational: true
+}
+[2026-11-06T17:13:40.453] [INFO] default - [-- exception]: undefined template not found: output/enter.page3.tpl undefined
