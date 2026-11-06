@@ -27,6 +27,14 @@
     const handleClick = async () => {
         const res = await axios.get('/api/project/list');
         console.log(res.data);
+
+        // axios.request({
+        //     method: 'post',
+        //     url: '/api/project/list',
+        //     data: {
+        //         a: 1, b: 2, c: 3
+        //     },
+        // })
     }
 </script>
 
