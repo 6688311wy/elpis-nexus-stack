@@ -15,26 +15,28 @@
 </body>
 
 <script src="https://unpkg.com/axios@1.6.7/dist/axios.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/js-md5@0.8.3/src/md5.min.js"></script>
 <script type="text/javascript">
     try {
         window.env = document.getElementById('env').value;
-        const options = document.getElementById('options').value;
+        const options = document.getElementById('option').value;
         window.options = JSON.parse(options);
     } catch (e) {
         console.log(e)
     }
 
     const handleClick = async () => {
-        const res = await axios.get('/api/project/list');
-        console.log(res.data);
-
-        // axios.request({
-        //     method: 'post',
-        //     url: '/api/project/list',
-        //     data: {
-        //         a: 1, b: 2, c: 3
-        //     },
-        // })
+        const signKey = 'kjjs06adcvnjgefdcnmg89kidj32ojgnd88';
+        const st = Date.now();
+        axios.request({
+            method: 'get',
+            url: '/api/project/list',
+            params: { page: 1, size: 2, proj_key: 'test' },
+            headers: {
+                's_sign': md5(`${signKey}_${st}`),
+                's_t': st,
+            }
+        })
     }
 </script>
 

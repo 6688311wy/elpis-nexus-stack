@@ -7,6 +7,9 @@ module.exports = (app) => {
          */
 
         async getList(ctx) {
+             const { proj_key: projKey } = ctx.request.query;
+            console.log(projKey);
+            
             const { project: projectService } = app.services;
             const projectList = await projectService.getList();
             this.success(ctx, projectList);
