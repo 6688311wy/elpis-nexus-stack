@@ -6,21 +6,22 @@ const ajv = new Ajv();
 
 module.exports = (app) => {
     return async (ctx, next) => {
-        const $schema = "https://json-schema.org/draft/2020-12/schema";
+        const $schema = "http://json-schema.org/draft-07/schema#";
 
-        // 只对API请求做签名校验
-        if (ctx.path.indexOf('/api' < 0)) {
+        // 只对API请求做参数校验
+        if (ctx.path.indexOf('/api') < 0) {
             return await next();
         }
         const { body, query, headers } = ctx.request;
-        const { params, path, methods } = ctx;
+        const { params, path, method } = ctx;
 
-        app.logger.info(`[${methods} ${path} body: ${JSON.stringify(body)}]`);
-        app.logger.info(`[${methods} ${path} query: ${JSON.stringify(query)}]`);
-        app.logger.info(`[${methods} ${path} params: ${JSON.stringify(params)}]`);
-        app.logger.info(`[${methods} ${path} headers: ${JSON.stringify(headers)}]`);
+        app.logger.info(`[${method} ${path} body: ${JSON.stringify(body)}]`);
+        app.logger.info(`[${method} ${path} query: ${JSON.stringify(query)}]`);
+        app.logger.info(`[${method} ${path} params: ${JSON.stringify(params)}]`);
+        app.logger.info(`[${method} ${path} headers: ${JSON.stringify(headers)}]`);
 
-        const schema = app.routerSchema[path]?.[methods.toLowerCase()];
+        // router.schema 中以 'api/xxx' 作为 key，ctx.path 为 '/api/xxx'，此处统一去掉前导斜杠
+        const schema = app.routerSchemas[path.replace(/^\//, '')]?.[method.toLowerCase()];
         if (!schema) {
             return await next();
         }
