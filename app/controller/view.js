@@ -6,7 +6,7 @@ module.exports = (app) => {
          */
         async renderPage(ctx) {
             await ctx.render(`output/enter.${ctx.params.page}`, {
-                name:app.option?.name,
+                name:app.options?.name,
                 env:app.env.get(),
                 option:JSON.stringify(app.options)
             });

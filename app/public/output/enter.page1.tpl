@@ -19,7 +19,7 @@
 <script type="text/javascript">
     try {
         window.env = document.getElementById('env').value;
-        const options = document.getElementById('options').value;
+        const options = document.getElementById('option').value;
         window.options = JSON.parse(options);
     } catch (e) {
         console.log(e)
