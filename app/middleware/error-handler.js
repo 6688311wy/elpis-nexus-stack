@@ -17,8 +17,7 @@ module.exports = (app) => {
 			if (message && message.indexOf('template not found') > -1) {
 				// 页面重定向
                 // 302 临时定向，浏览器会继续请求目标资源; 301 永久定向，浏览器会直接跳转到目标资源
-				ctx.status = 302; // 临时重定向
-				ctx.redirect(`${app.options?.homePage}`);
+				ctx.redirect(app.options?.homepage ?? '/');
 				return;
 			}
 
