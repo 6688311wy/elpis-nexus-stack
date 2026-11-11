@@ -7,7 +7,6 @@ const webpack = require('webpack');
 const { VueLoaderPlugin } = require('vue-loader');
 const HtmlWebpackPlugin = require('html-webpack-plugin');
 
-
 // 动态构造 pageEntries htmlWebpackPlugins
 const pageEntries = {};
 const htmlWebpackPlugins = [];
@@ -36,13 +35,8 @@ glob.sync(entryList).forEach(file => {
 module.exports = {
     //入口配置（单个入口index.js或多个入口配置）
     entry: pageEntries,
-    //产物输出路径
-    output: {
-        filename: 'js/[name]_[chunkhash:8].bundle.js',
-        path: path.join(process.cwd(), './app/public/dist/prod'),
-        publicPath: '/dist/prod',
-        crossOriginLoading: 'anonymous', // 跨域加载时，是否需要添加anonymous属性
-    },
+    //产物输出路径,因为开发和生产环境的输出路径不同，所以需要在各自环境中自行配置
+    output: {},
     //模板解析配置（决定了要加载解析哪些模块，以及用什么方式去解析）
     module: {
         rules: [
@@ -91,9 +85,9 @@ module.exports = {
         extensions: ['.js', '.vue', '.less', '.css'],
         alias: {
             $pages: path.resolve(process.cwd(), './app/pages'),
-            $common:path.resolve(process.cwd(), './app/common'),
-            $widgets:path.resolve(process.cwd(), './app/widgets'),
-            $store:path.resolve(process.cwd(), './app/store'),
+            $common: path.resolve(process.cwd(), './app/common'),
+            $widgets: path.resolve(process.cwd(), './app/widgets'),
+            $store: path.resolve(process.cwd(), './app/store'),
         },
     },
     // 配置webpack插件
@@ -137,7 +131,7 @@ module.exports = {
                     enforce: true, //是否强制 true 表示强制打包
                     reuseExistingChunk: true, //复用已有的公共的 chunk
                 },
-                common:{ //公共模块
+                common: { //公共模块
                     // test: /[\\/]common[\\/]/, //打包 common 下的文件
                     name: 'common', //模块名称
                     minChunks: 2, //被两处引用即被引用为公共模块
@@ -147,7 +141,11 @@ module.exports = {
                 }
             },
 
-        }
+        },
+        // 将 webpack 运行时生成的代码打包到runtime.js文件中
+        runtimeChunk: true,
+
+
     }
 }
 
