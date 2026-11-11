@@ -31,9 +31,14 @@ module.exports = (app) => {
     //     router.get('xxxx/x/x/x/x/', xxController);
     // }
     router.get('*', async (ctx, next) => {
-        ctx.status = 302; //临时重定向
-        ctx.redirect = (`${app?.options?.homePage ?? '/'}`);
-    })      
+        const homePage = app.options?.homepage ?? '/';
+        // 已经处于首页仍无匹配路由时返回 404，避免重定向死循环
+        if (ctx.path === homePage) {
+            ctx.status = 404;
+            return;
+        }
+        ctx.redirect(homePage);
+    })
 
     // 路由注册到app上
     app.use(router.routes());
