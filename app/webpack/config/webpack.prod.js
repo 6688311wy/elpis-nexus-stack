@@ -18,7 +18,7 @@ const baseConfig = require('./webpack.base.js');
 
 // 生产环境webpack配置
 const webpackConfig = merge.smart(baseConfig, {
-    // 指定生产环境
+    // 指定生产环境模式
     mode: 'production',
     // 生产环境output配置
     output: {
