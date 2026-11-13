@@ -85,9 +85,9 @@ module.exports = {
         extensions: ['.js', '.vue', '.less', '.css'],
         alias: {
             $pages: path.resolve(process.cwd(), './app/pages'),
-            $common: path.resolve(process.cwd(), './app/common'),
+            $common: path.resolve(process.cwd(), './app/pages/common'),
             $widgets: path.resolve(process.cwd(), './app/widgets'),
-            $store: path.resolve(process.cwd(), './app/store'),
+            $store: path.resolve(process.cwd(), './app/pages/store'),
         },
     },
     // 配置webpack插件
@@ -99,6 +99,8 @@ module.exports = {
         //把第三方库暴露到 window context 上
         new webpack.ProvidePlugin({
             Vue: 'vue',
+            axios: 'axios',
+            _: 'lodash',
         }),
         // 定义全局变量
         new webpack.DefinePlugin({
