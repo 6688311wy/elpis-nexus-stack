@@ -1,0 +1,63 @@
+/**
+*DSL模板配置
+*重点总结：一个DSL模板可以建立多个领域模型，不同模型可以生成多个项目，多个项目是配合解析引擎（或结合内容）生成多个可用系统
+*model文件夹：用来配置DSL模板的结构，model.js文件可以分为多个模型系统（电商、教育系统），project继承model.js文件的配置
+ */
+{
+    mode: 'dashboard', //模板类型，不同模板类型对不一样的模板数据结构
+        name: '',//模板名称
+            desc: '',//模板描述
+                icon: '',//模板图标路径
+                    homepage: '',//模板首页(项目配置)
+
+                        // 头部菜单
+                        menu: [{
+                            key: '', //菜单的唯一描述
+                            name: '', //菜单的名称
+                            menuType: '', //枚举值：group/module
+
+                            // 当menuType为group时，submenu为子菜单
+                            subMenu: [{
+                                //可递归menuItem
+                            }, ...],
+
+                            // moduleType为module时，moduleType为模块类型
+                            moduleType: '', //枚举值：sider/iframe/custom/schema
+
+                            // 当moduleType == sider时
+                            siderConfig: {
+                                menu: [{
+                                    //可递归menuItem(除 moduleType === sider 外的其他属性)
+                                }, ...],
+                            }, //sider的配置信息
+
+                            // 当moduleType == iframe时
+                            iframeConfig: {
+                                path: '', //iframe的路径
+                            }, //iframe的配置信息
+
+                            // 当moduleType == custom时
+                            customConfig: {
+                                path: '', //自定义模块的路径
+                            }, //自定义模块的配置信息
+
+                            // 当moduleType == schema时
+                            schemaConfig: {
+                                api: '', //数据源API（遵循 restful 规范）
+                                schema: { //板块数据结构
+                                    type: 'object',
+                                    properties: {
+                                        key: {
+                                            ...schema, //标准 schema 配置
+                                            type: '', //字段类型
+                                            label: '', //字段中文名
+                                        },
+                                    }
+                                },
+                                tableConfig: {}, //表格配置信息
+                                searchConfig: {}, //搜索配置信息
+                                components: {}, //模块组件
+                            }, //schema模块的配置信息
+
+                        }]
+}
