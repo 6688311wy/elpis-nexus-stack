@@ -2,17 +2,23 @@ module.exports = (app) => {
     const BaseController = require('./base')(app);
     return class ProjectController extends BaseController {
         /**
-         * 获取项目列表
-         * @param {object} ctx 上下文
+         * 获取所有模型与项目的结构化数据
          */
+        async getModelList(ctx) {
+            const { project: ProjectService } = app.service;
+            const modelList = await ProjectService.getModelList();
 
-        async getList(ctx) {
-             const { proj_key: projKey } = ctx.request.query;
-            console.log(projKey);
-            
-            const { project: projectService } = app.services;
-            const projectList = await projectService.getList();
-            this.success(ctx, projectList);
+            // 构造返回结果，只返回关键数据
+            const dtoModelList = modelList.reduce((preList, item) => {
+                const { model, project } = item;
+                // 构造 model 关键数据
+
+                // 构造 project 关键数据
+
+                return preList;
+            }, []);
+
+            this.success(ctx, modelList);
         }
     }
 }
