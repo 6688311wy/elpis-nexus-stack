@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" class="dark">
 <meta charset="UTF-8">
 <head>
     <title>{{name}}</title>

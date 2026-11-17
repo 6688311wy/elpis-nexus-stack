@@ -1,9 +1,9 @@
 /**
  * 前端封装 curl 方法
  */
-const axios = require('axios');
-const md5 = require('md5');
-const { ElMessage } = require('element-plus');
+import axios from 'axios';
+import md5 from 'md5';
+import { ElMessage } from 'element-plus';
 
 const curl = ({
     url, //请求地址

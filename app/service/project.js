@@ -4,7 +4,7 @@ module.exports = (app) => {
     return class ProjectService extends BaseService {
       /**
        * 获取所有模型与项目的结构化数据
-       */F
+       */
         async getModelList() {
             return modelList;
         }

@@ -41,13 +41,30 @@ app.use(devMiddleware(compiler, {
 // 引用 hotMiddleware 中间插件 （实现热更新通讯）
 app.use(hotMiddleware(compiler, {
     path: `/${DEV_SERVER_CONFIG.HMR_PATH}`,
-    log: () => {},
+    log: () => { },
 }));
 
 consoler.info('请等待webpack初次构建完成提示...')
 
 // 启动devServer
 const port = DEV_SERVER_CONFIG.PORT;
-app.listen(port, () => {
+const server = app.listen(port, () => {
     consoler.info(`devServer 启动成功，监听端口：${port}`);
+});
+
+// 捕获端口冲突等启动错误，避免 unhandled 直接让进程崩
+server.on('error', (err) => {
+    if (err.code === 'EADDRINUSE') {
+        consoler.error(`端口 ${port} 已被占用，请先关闭占用进程后再运行`);
+        consoler.error(`Windows 可执行: Get-NetTCPConnection -LocalPort ${port} | Select-Object OwningProcess -Unique`);
+    } else {
+        consoler.error(`devServer 启动失败: ${err.message}`);
+    }
+    process.exit(1);
+});
+
+// Ctrl+C 退出时优雅关闭 devServer
+process.on('SIGINT', () => {
+    consoler.info('devServer 已关闭');
+    server.close(() => process.exit(0));
 });
