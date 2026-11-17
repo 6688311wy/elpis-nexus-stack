@@ -1,7 +1,7 @@
 module.exports = {
     model: 'dashboard',
     name: '拼多多电商系统',
-    desc: '拼多多电商系统模板',
+    desc: '拼多多电商系统',
     homePage: '',
     menu: [
         {

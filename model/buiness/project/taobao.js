@@ -1,7 +1,7 @@
 module.exports = {
     model: 'dashboard',
     name: '淘宝电商系统',
-    desc: '淘宝电商系统模板',
+    desc: '淘宝电商系统',
     homePage: '',
     menu: [
         {

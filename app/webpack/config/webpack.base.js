@@ -86,7 +86,7 @@ module.exports = {
         alias: {
             $pages: path.resolve(process.cwd(), './app/pages'),
             $common: path.resolve(process.cwd(), './app/pages/common'),
-            $widgets: path.resolve(process.cwd(), './app/widgets'),
+            $widgets: path.resolve(process.cwd(), './app/pages/widgets'),
             $store: path.resolve(process.cwd(), './app/pages/store'),
         },
     },

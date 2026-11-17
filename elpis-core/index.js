@@ -43,13 +43,13 @@ module.exports =  {
         routerSchemaLoader(app);
         console.log(`-- [start] routerSchema done --`);
 
+        // 加载服务（controller 依赖 service，需先加载）
+        serviceLoader(app);
+        console.log(`-- [start] service done --`);
+
         // 加载控制器
         controllerLoader(app);
         console.log(`-- [start] controller done --`);
-
-        // 加载服务
-        serviceLoader(app);
-        console.log(`-- [start] service done --`);
 
         // 加载配置
         configLoader(app);
@@ -78,12 +78,16 @@ module.exports =  {
             const port = process.env.PORT || 8080;
             const host = process.env.IP || '0.0.0.0';
 
-            app.listen(port, host, () => {
+            // 把 server 句柄挂到 app 上，方便外部关闭
+            app.server = app.listen(port, host, () => {
                 console.log(`Server running on port: ${port}`);
             });
 
         } catch (err) {
             console.log(err);
         }
+
+
+        return app;
     }
 }
