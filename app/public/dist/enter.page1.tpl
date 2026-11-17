@@ -5,7 +5,7 @@
     <title>{{name}}</title>
     <link href="/static/normalize.css" rel="stylesheet">
     <link href="/static/logo.png" rel="icon" type="image/x-icon">
-<script defer src="http://127.0.0.1:9002/public/dist/dev/js/runtime~entry.page1_f897a487.bundle.js"></script><script defer src="http://127.0.0.1:9002/public/dist/dev/js/vendor_05fd2654.bundle.js"></script><script defer src="http://127.0.0.1:9002/public/dist/dev/js/entry.page1_79b178fb.bundle.js"></script></head>
+<script defer src="http://127.0.0.1:9002/public/dist/dev/js/runtime~entry.page1_bb10386b.bundle.js"></script><script defer src="http://127.0.0.1:9002/public/dist/dev/js/vendor_05fd2654.bundle.js"></script><script defer src="http://127.0.0.1:9002/public/dist/dev/js/entry.page1_79b178fb.bundle.js"></script></head>
 
 <body style="margin:0">
     <div id="root"></div>

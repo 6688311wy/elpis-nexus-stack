@@ -5,6 +5,7 @@
   "main": "index.js",
   "scripts": {
     "lint": "eslint --quiet --ext js,vue .",
+    "test": "set _ENV=local&& mocha test/**/*.js",
     "dev": "set _ENV=local&& nodemon ./index.js",
     "beta": "set _ENV=beta&& node ./index.js",
     "prod": "set _ENV=production&& node ./index.js",
