@@ -35,7 +35,7 @@ const webpackConfig = merge.smart(baseConfig, {
     output: {
         filename: 'js/[name]_[chunkhash:8].bundle.js',
         path: path.resolve(process.cwd(), './app/public/dist/dev/'), //输出文件存储路径
-        publicPath: `http://${DEV_SERVER_CONFIG.HOST}:${DEV_SERVER_CONFIG.PORT}/public/dist/dev`, //外部资源公共路径
+        publicPath: `http://${DEV_SERVER_CONFIG.HOST}:${DEV_SERVER_CONFIG.PORT}/public/dist/dev/`, //外部资源公共路径
         globalObject: 'this',
     },
     // 开发阶段插件
