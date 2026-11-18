@@ -51,6 +51,9 @@ async function getModeList() {
     const res = await $curl({
         url: '/api/project/model_list',
         method: 'get',
+        query: {
+            proj_key: 'all',
+        },
         errorMessage: '获取项目列表失败'
     })
     if (!res || !res.success || !res.data) {

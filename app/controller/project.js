@@ -6,7 +6,7 @@ module.exports = (app) => {
          */
         async getModelList(ctx) {
             const { project: ProjectService } = this.services;
-            const modelList = await ProjectService.getModelList();
+            const modelList = await ProjectService.getModelList(ctx.request.query.proj_key);
 
             // 构造返回结果，只返回关键数据
             const dtoModelList = modelList.reduce((preList, item) => {
