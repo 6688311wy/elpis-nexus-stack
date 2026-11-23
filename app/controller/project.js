@@ -2,6 +2,23 @@ module.exports = (app) => {
     const BaseController = require('./base')(app);
     return class ProjectController extends BaseController {
         /**
+         * 获取当前 projectKey 对应模型下的项目列表 （如果无 projectKey 则全量获取）
+         */
+        async getList(ctx) {
+            const { proj_key: projKey } = ctx.request.query;
+            const { project: ProjectService } = app.services;
+            const projectList = await ProjectService.getList({ projKey });
+
+            // 构造关键数据 list
+            const dtoProjectList = projectList.map(item => {
+                const { modelKey, key, name, desc, homePage } = item;
+                return { modelKey, key, name, desc, homePage };
+            });
+            this.success(ctx, dtoProjectList);
+        }
+
+
+        /**
          * 获取所有模型与项目的结构化数据
          */
         async getModelList(ctx) {
@@ -13,22 +30,13 @@ module.exports = (app) => {
                 const { model, project } = item;
                 // 构造 model 关键数据
                 const { key, name, desc } = model || {};
-                const dtoModel = {
-                    key,
-                    name,
-                    desc,
-                };
+                const dtoModel = { key, name, desc };
 
                 // 构造 project 关键数据
                 const dtoProject = project
                     ? Object.keys(project).reduce((preObj, projKey) => {
                         const { key, name, desc, homePage } = project[projKey];
-                        preObj[projKey] = {
-                            key,
-                            name,
-                            desc,
-                            homePage,
-                        };
+                        preObj[projKey] = { key, name, desc, homePage };
                         return preObj;
                     }, {})
                     : {};

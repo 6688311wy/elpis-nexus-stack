@@ -1,3 +1,7 @@
 [2026-11-09T15:21:42.033] [INFO] default - [GET /api/project/list signature: 6744d734f8009875e4fb09ac0b7dd63d]
 [2026-11-09T15:21:45.101] [INFO] default - [GET /api/project/list signature: 4d819d9ec43833cf5c1a06ec831ee814]
 [2026-11-09T15:22:17.365] [INFO] default - [GET /api/project/list signature: 60da1501fb1ffff14112cda4e2d44dae]
+[2026-11-23T17:00:06.495] [INFO] default - [GET /api/project/model_list signature: db55ec663bcae1c27a84b522837b9aec]
+[2026-11-23T17:00:06.496] [INFO] default - [GET /api/project/model_list body: {}]
+[2026-11-23T17:31:28.174] [INFO] default - [GET /api/project/list signature: 1597c09e47c02736cb45614fa3a6bec6]
+[2026-11-23T17:31:28.175] [INFO] default - [GET /api/project/list body: {}]
