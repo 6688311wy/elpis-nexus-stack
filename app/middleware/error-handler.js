@@ -22,7 +22,7 @@ module.exports = (app) => {
 			}
 
 			const resBody = {
-				succes: false,
+				success: false,
 				code: 50000,
 				message: '网络异常 请稍后重试'
 			}
