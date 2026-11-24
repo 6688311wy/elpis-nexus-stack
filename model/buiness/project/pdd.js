@@ -17,7 +17,7 @@ module.exports = {
             name: '数据分析',
             menuType: 'module',
             moduleType: 'sider',
-            sideConfig: {
+            siderConfig: {
                 menu: [
                     {
                         key: 'analysis',
