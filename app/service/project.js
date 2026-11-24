@@ -3,6 +3,19 @@ module.exports = (app) => {
     const modelList = require('../../model/index.js')(app);
     return class ProjectService extends BaseService {
         /**
+            * 根据 projKey 获取项目配置
+        */
+        get(projKey) {
+            let projConfig;
+            modelList.forEach(modelItem => {
+                if (modelItem.project[projKey]) {
+                    projConfig = modelItem.project[projKey];
+                }
+            });
+            return projConfig;
+        }
+
+        /**
          * 获取统一模型下的项目列表（如果无 projKey 则全量获取）
          */
         getList({ projKey }) {
