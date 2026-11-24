@@ -2,10 +2,34 @@ module.exports = (app) => {
     const BaseService = require('./base')(app);
     const modelList = require('../../model/index.js')(app);
     return class ProjectService extends BaseService {
-      /**
-       * 获取模型与项目的结构化数据
-       * @param {string} projKey 项目标识，all 表示返回全部
-       */
+        /**
+         * 获取统一模型下的项目列表（如果无 projKey 则全量获取）
+         */
+        getList({ projKey }) {
+            // 使用reduce方法
+            return modelList.reduce((preList, modelItem) => {
+                const { project } = modelItem;
+                if (!project) {
+                    return preList;
+                }
+                // 如果有传 projKey，则只追加匹配的那个项目；否则追加全部
+                if (projKey) {
+                    if (project[projKey]) {
+                        preList.push(project[projKey]);
+                    }
+                } else {
+                    for (const pKey in project) {
+                        preList.push(project[pKey]);
+                    }
+                }
+                return preList;
+            }, []);
+        }
+
+        /**
+         * 获取模型与项目的结构化数据
+         * @param {string} projKey 项目标识，all 表示返回全部
+         */
         async getModelList(projKey) {
             if (!projKey || projKey === 'all') {
                 return modelList;
