@@ -31,7 +31,7 @@
         </el-header>
         <el-main class="main-container">
             <!-- 插槽：核心内容填充部分 -->
-            <slot name="name-content"></slot>
+            <slot name="main-content"></slot>
         </el-main>
     </el-container>
 </template>
@@ -66,15 +66,16 @@ defineProps({
         border-bottom: 1px solid #E8E8E8;
 
         .header-row {
-            height: 80px;
+            // height: 80px;
             padding: 0 20px;
 
             .title-panel {
                 width: 180px;
                 min-width: 180px;
+                margin-right: 30px;
 
                 .logo {
-                    margin-right: 15px;
+                    margin-right: 10px;
                     width: 30px;
                     height: 30px;
                     border-radius: 50%;
