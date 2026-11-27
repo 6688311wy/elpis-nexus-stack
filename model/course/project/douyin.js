@@ -3,7 +3,7 @@ const { homePage } = require("../../buiness/project/taobao");
 module.exports = {
     name:'抖音课程',
     desc:'抖音课程系统',
-    homePage:'',
+    homePage:'/todo?proj_key=douyin&key=video',
     menu:[
         {
             key:'traffic',
