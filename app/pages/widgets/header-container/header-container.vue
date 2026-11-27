@@ -4,7 +4,7 @@
             <el-row type="flex" align="middle" class="header-row">
                 <!-- 左上方 title -->
                 <el-row type="flex" align="middle" class="title-panel">
-                    <img src="./asserts/logo.png" alt="logo" class="logo">
+                    <img src="./asserts/logo.png" alt="logo" class="logo" @click="handleClickLogo">
                     <el-row class="text">{{ title }}</el-row>
                 </el-row>
 
@@ -54,6 +54,13 @@ defineProps({
 })
 
 
+// 点击logo跳转到项目列表页
+const handleClickLogo = () => {
+    window.location.href = '/view/project-list';
+}
+
+
+
 </script>
 <style lang="less" scoped>
 .header-container {
@@ -75,6 +82,7 @@ defineProps({
                 margin-right: 30px;
 
                 .logo {
+                    cursor: pointer;
                     margin-right: 10px;
                     width: 30px;
                     height: 30px;
