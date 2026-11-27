@@ -2,7 +2,7 @@ module.exports = {
     model: 'dashboard',
     name: '淘宝电商系统',
     desc: '淘宝电商系统',
-    homePage: '',
+    homePage: '/todo?proj_key=taobao&key=order',
     menu: [
         {
             key: 'order',

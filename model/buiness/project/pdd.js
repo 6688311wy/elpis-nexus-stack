@@ -2,7 +2,7 @@ module.exports = {
     model: 'dashboard',
     name: '拼多多电商系统',
     desc: '拼多多电商系统',
-    homePage: '',
+    homePage: '/todo?proj_key=pdd&key=prodect',
     menu: [
         {
             key: 'prodect',
