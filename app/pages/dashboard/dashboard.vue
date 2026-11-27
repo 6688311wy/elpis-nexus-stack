@@ -33,10 +33,6 @@ async function getProjectList() {
     const res = await $curl({
         method: 'get',
         url: '/api/project/list',
-        query: {
-            // TODO:动态获取当前项目key,暂时先写死
-            proj_key: route.query.proj_key,
-        }
     });
     if (!res || !res.success || !res.data) {
         return;
@@ -74,6 +70,7 @@ const onMenuSelect = function(menuItem) {
 		schema: '/schema',
 		custom: customConfig?.path
 	}
+
 	router.push({
 		path: pathMap[moduleType],
 		query: {

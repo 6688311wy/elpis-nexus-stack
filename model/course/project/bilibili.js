@@ -1,8 +1,6 @@
-const { homePage } = require("../../buiness/project/taobao");
-
 module.exports = {
     name: 'B站课程',
-    desc: 'B站课程系统',
+    desc: 'B站课程',
     homePage: '/todo?proj_key=bilibili&key=video',
     menu: [
         {
