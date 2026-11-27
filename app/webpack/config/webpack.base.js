@@ -134,7 +134,7 @@ module.exports = {
                     reuseExistingChunk: true, //复用已有的公共的 chunk
                 },
                 common: { //公共模块
-                    // test: /[\\/]common[\\/]/, //打包 common 下的文件
+                    test: /[\\/]common|widgets|store[\\/]/, //打包 common,widgets,store 下的文件
                     name: 'common', //模块名称
                     minChunks: 2, //被两处引用即被引用为公共模块
                     maxSize: 1,

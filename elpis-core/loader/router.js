@@ -31,7 +31,7 @@ module.exports = (app) => {
     //     router.get('xxxx/x/x/x/x/', xxController);
     // }
     router.get('*', async (ctx, next) => {
-        const homePage = app.options?.homepage ?? '/';
+        const homePage = app.options?.homePage ?? '/';
         // 已经处于首页仍无匹配路由时返回 404，避免重定向死循环
         if (ctx.path === homePage) {
             ctx.status = 404;
