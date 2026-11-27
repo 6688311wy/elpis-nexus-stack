@@ -1,7 +1,7 @@
 <template>
     <div>
         <headerContainer title="项目列表">
-            <template #name-content>
+            <template #main-content>
                 <div v-loading="loading">
                     <div v-for="item in modeList" :key="item.model?.key">
                         <!-- 展示model信息 -->
@@ -68,10 +68,10 @@ async function getModeList() {
 
 // 进入的方法
 const handleEnter = (projectItem) => {
-    console.log(`跳转到${projectItem.name}`);
+    const { origin } = window.location;
+    //解释一下：projectItem.homePage是项目首页的路由，例如：/iframe、/schema、/todo
+    window.open(`${origin}/view/dashboard#${projectItem.homePage}`);
 }
-
-
 
 onMounted(() => {
     getModeList();
