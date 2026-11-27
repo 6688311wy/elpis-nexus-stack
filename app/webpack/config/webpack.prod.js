@@ -15,7 +15,7 @@ const webpackConfig = merge.smart(baseConfig, {
     // 生产环境output配置
     output: {
         filename: 'js/[name]_[chunkhash:8].bundle.js',
-        path: path.join(process.cwd(), './app/public/dist/prod'),
+        path: path.join(process.cwd(), './app/public/dist/prod/'),
         publicPath: '/dist/prod/',
         crossOriginLoading: 'anonymous', // 跨域加载时，是否需要添加anonymous属性
         // 只清理 prod 产物目录，避免误删上层的 enter.*.tpl 模板
