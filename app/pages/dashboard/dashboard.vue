@@ -1,17 +1,17 @@
 <template>
     <el-config-provider :locale="zhCn">
-        <headerView :projName="projName" @menu-select="onMenuSelect">
+        <header-view :projName="projName" @menu-select="onMenuSelect">
             <template #main-content>
                 <router-view></router-view>
             </template>
-        </headerView>
+        </header-view>
     </el-config-provider>
 </template>
 
 <script setup>
 import { ref, onMounted } from 'vue';
 import zhCn from 'element-plus/es/locale/lang/zh-cn'; // 引入中文语言包
-import headerView from './complex-view/header-view/header-view.vue';
+import HeaderView from './complex-view/header-view/header-view.vue';
 import $curl from '$common/curl.js';
 import { useRoute, useRouter } from 'vue-router';
 import { useProjectStore } from '$store/project.js'

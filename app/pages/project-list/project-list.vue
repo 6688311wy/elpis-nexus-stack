@@ -1,6 +1,6 @@
 <template>
     <div>
-        <headerContainer title="项目列表">
+        <HeaderContainer title="项目列表">
             <template #main-content>
                 <div v-loading="loading">
                     <div v-for="item in modeList" :key="item.model?.key">
@@ -35,14 +35,15 @@
                     </div>
                 </div>
             </template>
-        </headerContainer>
+        </HeaderContainer>
     </div>
 </template>
 
 <script setup>
 import { ref, onMounted } from 'vue';
 import $curl from '$common/curl.js';
-import headerContainer from '$widgets/header-container/header-container.vue';
+// 在JS中，用大写开头的驼峰；在template中，用小写开头的驼峰 + '-'连接线
+import HeaderContainer from '$widgets/header-container/header-container.vue';
 const loading = ref(false);
 const modeList = ref([]);
 
