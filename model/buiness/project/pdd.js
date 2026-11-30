@@ -42,7 +42,7 @@ module.exports = {
         },
         {
             key: 'search',
-            name: '总信息查询',
+            name: '信息查询',
             menuType: 'module',
             moduleType: 'iframe',
             iframeConfig: {
