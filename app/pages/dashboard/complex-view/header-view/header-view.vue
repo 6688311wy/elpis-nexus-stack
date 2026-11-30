@@ -1,10 +1,10 @@
 <template>
-    <headerContainer :title="projName">
+    <header-container :title="projName">
         <template #menu-content>
             <!-- 根据menuStore.menuList 中的菜单信息，动态渲染 menu-content -->
             <el-menu :default-active="activeKey" :ellipsis="false" mode="horizontal" @select="handleSelect">
                 <template v-for="item in menuStore.menuList">
-                    <SubMenu v-if="item.subMenu && item.subMenu.length > 0" :menuItem="item"></SubMenu>
+                    <sub-menu v-if="item.subMenu && item.subMenu.length > 0" :menu-item="item"></sub-menu>
                     <el-menu-item v-else :index="item.key">{{ item.name }}</el-menu-item>
                 </template>
             </el-menu>
@@ -31,13 +31,13 @@
         <template #main-content>
             <slot name="main-content"></slot>
         </template>
-    </headerContainer>
+    </header-container>
 </template>
 
 <script setup>
 import { ref, watch, onMounted } from 'vue';
 import { ArrowDown } from '@element-plus/icons-vue';
-import headerContainer from '$widgets/header-container/header-container.vue';
+import HeaderContainer from '$widgets/header-container/header-container.vue';
 import SubMenu from './complex-view/sub-menu/sub-menu.vue';
 
 import { useRoute } from 'vue-router';
@@ -50,6 +50,14 @@ const menuStore = useMenuStore()
 const activeKey = ref('');
 const emit = defineEmits(['menu-select']);
 
+//安全性检查：根据路由参数和菜单列表，设置 activeKey 为当前选中的菜单 key
+const setActiveKey = function () {
+    const menuItem = menuStore.findMenuItem({
+        key: 'key',
+        value: route.query.key,
+    })
+    activeKey.value = menuItem?.key || '';
+}
 watch(() => route.query.key, () => {
     setActiveKey();
 });
@@ -65,16 +73,6 @@ defineProps({
         type: String,
     }
 })
-
-//安全性检查：根据路由参数和菜单列表，设置 activeKey 为当前选中的菜单 key
-const setActiveKey = function () {
-    const menuItem = menuStore.findMenuItem({
-        key: 'key',
-        value: route.query.key,
-    })
-    activeKey.value = menuItem?.key || '';
-}
-
 // 处理菜单点击事件
 const handleSelect = function (menuKey) {
     const menuItem = menuStore.findMenuItem({

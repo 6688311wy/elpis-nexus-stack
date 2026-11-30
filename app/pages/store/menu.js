@@ -42,9 +42,26 @@ export const useMenuStore = defineStore('menu', () => {
         }
     }
 
+    /**
+     * 查找左侧菜单的第一项
+     * @param mList 要搜索的菜单列表
+     * @returns 
+     */
+    const findFirstMenuItem = function (mList = menuList.value) {
+        if (!mList || mList.length === 0) {
+            return null;
+        }
+        const firstMenuItem = mList[0];
+        if (firstMenuItem.subMenu) {
+            firstMenuItem = findMenuItem(firstMenuItem.subMenu); // 递归查找子菜单的第一项
+        }
+        return firstMenuItem;
+    }
+    
     return {
         menuList,
         setMenuList,
         findMenuItem,
+        findFirstMenuItem,
     }
 })
