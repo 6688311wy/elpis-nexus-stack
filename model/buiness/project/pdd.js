@@ -11,6 +11,12 @@ module.exports = {
         {
             key: 'client',
             name: '客户管理（拼多多）',
+            moduleType: 'schema',
+            schemaConfig: {
+                api:'/api/client',
+                schema:{}
+            },
+
         },
         {
             key: 'data',
