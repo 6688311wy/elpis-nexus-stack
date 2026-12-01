@@ -51,10 +51,30 @@
                                             ...schema, //标准 schema 配置
                                             type: '', //字段类型
                                             label: '', //字段中文名
+                                            //字段在table中的相关配置
+                                            tableOption:{
+                                                ...elTableColumnConfig, //标准 el-table-column 配置
+                                                toFixed: 2, //保留小数位数，默认2
+                                                visible: true, //是否在表格中显示，默认true,false或不配置时，表示不在表单中显示
+                                            }
                                         },
                                     }
                                 },
-                                tableConfig: {}, //表格配置信息
+                                // table相关配置
+                                tableConfig: {
+                                    headerButtons:[{
+                                        label: '', //按钮中文名
+                                        eventKey: '', //按钮事件名
+                                        eventOption: {}, //按钮事件具体配置
+                                        ...elButtonConfig, //标准 el-button 配置
+                                    }, ...], //表格头部按钮配置
+                                    rowButtons:[{
+                                        label: '', //按钮中文名
+                                        eventKey: '', //按钮事件名
+                                        eventOption: {}, //按钮事件具体配置
+                                        ...elButtonConfig, //标准 el-button 配置
+                                    }, ...], //表格行按钮配置
+                                }, //表格配置信息
                                 searchConfig: {}, //搜索配置信息
                                 components: {}, //模块组件
                             }, //schema模块的配置信息
