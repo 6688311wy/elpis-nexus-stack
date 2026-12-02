@@ -2,15 +2,21 @@ module.exports = {
     model: 'dashboard',
     name: '拼多多',
     desc: '拼多多电商系统',
-    homePage: '/todo?proj_key=pdd&key=produce',
+    homePage: '/schema?proj_key=pdd&key=prodect',
     menu: [
         {
-            key: 'produce',
+            key: 'prodect',
             name: '商品管理（拼多多）',
         },
         {
             key: 'client',
             name: '客户管理（拼多多）',
+            moduleType: 'schema',
+            schemaConfig: {
+                api:'/api/client',
+                schema:{}
+            },
+
         },
         {
             key: 'data',
