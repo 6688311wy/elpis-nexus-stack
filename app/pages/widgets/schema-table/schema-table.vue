@@ -31,6 +31,7 @@
 </template>
 <script setup>
 import { ref, toRefs, onMounted, computed, watch, nextTick } from 'vue';
+import $curl from '$common/curl.js';
 const props = defineProps({
     /**
      * schema表格配置信息,接口如下：
@@ -113,8 +114,8 @@ const fetchTableData = async () => {
     showLoading();
     // 请求table数据
     const res = await $curl({
-        methods: 'get',
-        url: `${api}/list`,
+        method: 'get',
+        url: `${api.value}/list`,
         query: {
             page: currentPage.value,
             size: pageSize.value,
@@ -127,7 +128,7 @@ const fetchTableData = async () => {
         return;
     }
     tableData.value = buildTableData(res.data);
-    total.value = res.metaData.total;
+    total.value = res.metaData?.total ?? res.data.length;
 }
 
 // 格式化返回数据
