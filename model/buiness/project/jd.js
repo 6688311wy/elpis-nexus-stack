@@ -1,7 +1,7 @@
 module.exports = {
     name: '京东',
     desc: '京东电商系统',
-    homePage: '/todo?proj_key=jd&key=prodect',
+    homePage: '/schema?proj_key=jd&key=prodect',
     menu: [{
         key: 'shop-setting',
         name: '店铺设置',

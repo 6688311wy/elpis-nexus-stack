@@ -68,10 +68,18 @@
                                         eventOption: {}, //按钮事件具体配置
                                         ...elButtonConfig, //标准 el-button 配置
                                     }, ...], //表格头部按钮配置
+
                                     rowButtons:[{
                                         label: '', //按钮中文名
                                         eventKey: '', //按钮事件名
-                                        eventOption: {}, //按钮事件具体配置
+                                        eventOption: {
+                                            params:{
+                                                // paramKey = 参数的键值
+                                                // rowValueKey = 参数值（当格式为 schema:tableKey时，到table中找相应的字段）
+                                                paramKey: rowValueKey, //删除的行数据的key值
+                                            }
+                                        
+                                        }, //按钮事件具体配置
                                         ...elButtonConfig, //标准 el-button 配置
                                     }, ...], //表格行按钮配置
                                 }, //表格配置信息

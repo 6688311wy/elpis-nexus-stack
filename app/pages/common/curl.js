@@ -58,8 +58,8 @@ const curl = ({
         }
 
         // 成功处理
-        const {data, metadata} = resData;
-        return Promise.resolve({success, data, metadata});
+        const {data, metaData} = resData;
+        return Promise.resolve({success, data, metaData});
 
 
     }).catch((error) => {

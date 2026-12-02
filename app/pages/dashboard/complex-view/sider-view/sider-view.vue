@@ -2,10 +2,11 @@
     <sider-container>
         <template #menu-content>
             <el-menu :default-active="activeKey" :ellipsis="false" @select="onMenuSelect">
-                <template v-for="item in menuList" :key="item.pathkey">
+                <template v-for="item in menuList">
                     <!-- group -->
-                    <sub-menu v-if="item.subMenu && item.subMenu.length > 0" :menu-item="item"></sub-menu>
-                    <el-menu-item v-else :index="item.key">
+                    <sub-menu v-if="item.subMenu && item.subMenu.length > 0" :key="item.key"
+                        :menu-item="item"></sub-menu>
+                    <el-menu-item v-else :key="item.key" :index="item.key">
                         {{ item.name }}
                     </el-menu-item>
                     <!-- module -->
