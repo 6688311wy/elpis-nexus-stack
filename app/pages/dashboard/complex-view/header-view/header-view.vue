@@ -88,9 +88,8 @@ const handleCommand = function (event) {
     if (!prijectItem || !prijectItem.homePage) {
         return;
     }
-    const { origin, pathname } = window.location;
-    window.location.replace(`${origin}${pathname}#${prijectItem.homePage}`);
-    window.location.reload();
+    const { host } = window.location;
+    window.location.replace(`http://${host}/view/dashboard${prijectItem.homePage}`);
 }
 
 
