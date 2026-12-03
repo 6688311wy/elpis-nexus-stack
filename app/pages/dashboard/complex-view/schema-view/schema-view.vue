@@ -1,20 +1,10 @@
 <template>
 	<el-row class="schema-view">
-		<search-panel
-			v-if="searchSchema?.properties && Object.keys(searchSchema.properties).length > 0"
-			@search="onSearch"
-		></search-panel>
-		<table-panel
-			ref="tablePanelRef"
-			@operate="onTableOperate"
-		></table-panel>
-		<component
-			v-for="(item, key) in components"
-			:key="key"
-			:is="ComponentConfig[key]?.component"
-			ref="comListRef"
-			@command="onComponentCommand"
-		></component>
+		<search-panel v-if="searchSchema?.properties && Object.keys(searchSchema.properties).length > 0"
+			@search="onSearch"></search-panel>
+		<table-panel ref="tablePanelRef" @operate="operationHandler"></table-panel>
+		<component v-for="(item, key) in components" :key="key" :is="ComponentConfig[key]?.component" ref="comListRef"
+			@command="onComponentCommand"></component>
 	</el-row>
 </template>
 
@@ -56,7 +46,7 @@ const onSearch = (searchValObj) => {
 const EventHandlerMap = {
 	showComponent: showComponent
 }
-const onTableOperate = ({ btnConfig, rowData }) => {
+const operationHandler = ({ btnConfig, rowData }) => {
 	const { eventKey } = btnConfig;
 	if (EventHandlerMap[eventKey]) {
 		EventHandlerMap[eventKey]({ btnConfig, rowData })
@@ -74,7 +64,7 @@ function showComponent({ btnConfig, rowData }) {
 	if (!comRef || typeof comRef.show !== 'function') {
 		console.error(`找不到组件:${comName}`);
 		return;
-	} 
+	}
 
 	comRef.show(rowData);
 }
