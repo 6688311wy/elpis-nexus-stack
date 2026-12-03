@@ -9,7 +9,7 @@ module.exports = {
             menuType: 'module',
             moduleType: 'schema',
             schemaConfig: {
-                api: '/api/prodect',
+                api: '/api/proj/prodect',
                 schema: {
                     type: 'object',
                     properties: {
@@ -17,7 +17,7 @@ module.exports = {
                             type: 'string',
                             label: '商品ID',
                             tableOption: {
-                                width: 300,
+                                width: 200,
                                 'show-overflow-tooltip': true
                             }
                         },
@@ -46,34 +46,33 @@ module.exports = {
                             type: 'string',
                             label: '创建时间',
                             tableOption: {
-
+                                width: 400
                             }
                         },
-                    },
-                    tableConfig: {
-                        headerButtons: [{
-                            label: '新增商品',
-                            eventKey: 'showComponent',
-                            type: 'primary',
-                            plain: true,
-                        }],
-                        rowButtons: [{
-                            label: '修改',
-                            eventKey: 'showComponent',
-                            type: 'warning',
-                        },
-                        {
-                            label: '删除',
-                            eventKey: 'remove',
-                            type: 'danger',
-                            eventOption: {
-                                params: {
-                                    prodect_id: 'schema::prodect_id'
-                                }
-                            }
-                        }],
-
                     }
+                },
+                tableConfig: {
+                    headerButtons: [{
+                        label: '新增商品',
+                        eventKey: 'showComponent',
+                        type: 'primary',
+                        plain: true,
+                    }],
+                    rowButtons: [{
+                        label: '修改',
+                        eventKey: 'showComponent',
+                        type: 'warning',
+                    },
+                    {
+                        label: '删除',
+                        eventKey: 'remove',
+                        type: 'danger',
+                        eventOption: {
+                            params: {
+                                prodect_id: 'schema::prodect_id'
+                            }
+                        }
+                    }]
                 }
             }
         },

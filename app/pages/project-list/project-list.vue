@@ -71,7 +71,7 @@ async function getModeList() {
 const handleEnter = (projectItem) => {
     const { origin } = window.location;
     //解释一下：projectItem.homePage是项目首页的路由，例如：/iframe、/schema、/todo
-    window.open(`${origin}/view/dashboard#${projectItem.homePage}`);
+    window.open(`${origin}/view/dashboard${projectItem.homePage}`);
 }
 
 onMounted(() => {

@@ -1,92 +1,127 @@
-[2026-11-09T15:21:42.033] [INFO] default - [GET /api/project/list signature: 6744d734f8009875e4fb09ac0b7dd63d]
-[2026-11-09T15:21:45.101] [INFO] default - [GET /api/project/list signature: 4d819d9ec43833cf5c1a06ec831ee814]
-[2026-11-09T15:22:17.365] [INFO] default - [GET /api/project/list signature: 60da1501fb1ffff14112cda4e2d44dae]
-[2026-11-23T17:00:06.495] [INFO] default - [GET /api/project/model_list signature: db55ec663bcae1c27a84b522837b9aec]
-[2026-11-23T17:00:06.496] [INFO] default - [GET /api/project/model_list body: {}]
-[2026-11-23T17:31:28.174] [INFO] default - [GET /api/project/list signature: 1597c09e47c02736cb45614fa3a6bec6]
-[2026-11-23T17:31:28.175] [INFO] default - [GET /api/project/list body: {}]
-[2026-11-24T17:09:47.708] [INFO] default - [GET /api/project signature: c71ebb546668324a589c1ecc6b935149]
-[2026-11-24T17:09:47.708] [INFO] default - [GET /api/project body: {}]
-[2026-11-24T17:09:47.709] [INFO] default - [GET /api/project query: {}]
-[2026-11-24T17:09:47.709] [INFO] default - [GET /api/project params: undefined]
-[2026-11-24T17:09:47.709] [INFO] default - [GET /api/project headers: {"host":"127.0.0.1:8080","accept-encoding":"gzip, deflate","user-agent":"node-superagent/3.8.3","s_t":"1795511386564","s_sign":"c71ebb546668324a589c1ecc6b935149","connection":"close"}]
-[2026-11-24T17:09:47.729] [INFO] default - [GET /api/project signature: c71ebb546668324a589c1ecc6b935149]
-[2026-11-24T17:09:47.729] [INFO] default - [GET /api/project body: {}]
-[2026-11-24T17:09:47.729] [INFO] default - [GET /api/project query: {"proj_key":"xxxxxxxxxx"}]
-[2026-11-24T17:09:47.729] [INFO] default - [GET /api/project params: undefined]
-[2026-11-24T17:09:47.729] [INFO] default - [GET /api/project headers: {"host":"127.0.0.1:8080","accept-encoding":"gzip, deflate","user-agent":"node-superagent/3.8.3","s_t":"1795511386564","s_sign":"c71ebb546668324a589c1ecc6b935149","connection":"close"}]
-[2026-11-24T17:09:47.734] [INFO] default - [GET /api/project signature: c71ebb546668324a589c1ecc6b935149]
-[2026-11-24T17:09:47.734] [INFO] default - [GET /api/project body: {}]
-[2026-11-24T17:09:47.734] [INFO] default - [GET /api/project query: {"proj_key":"pdd"}]
-[2026-11-24T17:09:47.734] [INFO] default - [GET /api/project params: undefined]
-[2026-11-24T17:09:47.734] [INFO] default - [GET /api/project headers: {"host":"127.0.0.1:8080","accept-encoding":"gzip, deflate","user-agent":"node-superagent/3.8.3","s_t":"1795511386564","s_sign":"c71ebb546668324a589c1ecc6b935149","connection":"close"}]
-[2026-11-24T17:09:47.738] [INFO] default - [GET /api/project signature: c71ebb546668324a589c1ecc6b935149]
-[2026-11-24T17:09:47.738] [INFO] default - [GET /api/project body: {}]
-[2026-11-24T17:09:47.738] [INFO] default - [GET /api/project query: {"proj_key":"taobao"}]
-[2026-11-24T17:09:47.738] [INFO] default - [GET /api/project params: undefined]
-[2026-11-24T17:09:47.738] [INFO] default - [GET /api/project headers: {"host":"127.0.0.1:8080","accept-encoding":"gzip, deflate","user-agent":"node-superagent/3.8.3","s_t":"1795511386564","s_sign":"c71ebb546668324a589c1ecc6b935149","connection":"close"}]
-[2026-11-24T17:09:47.742] [INFO] default - [GET /api/project signature: c71ebb546668324a589c1ecc6b935149]
-[2026-11-24T17:09:47.743] [INFO] default - [GET /api/project body: {}]
-[2026-11-24T17:09:47.743] [INFO] default - [GET /api/project query: {"proj_key":"bilibili"}]
-[2026-11-24T17:09:47.743] [INFO] default - [GET /api/project params: undefined]
-[2026-11-24T17:09:47.743] [INFO] default - [GET /api/project headers: {"host":"127.0.0.1:8080","accept-encoding":"gzip, deflate","user-agent":"node-superagent/3.8.3","s_t":"1795511386564","s_sign":"c71ebb546668324a589c1ecc6b935149","connection":"close"}]
-[2026-11-24T17:09:47.746] [INFO] default - [GET /api/project signature: c71ebb546668324a589c1ecc6b935149]
-[2026-11-24T17:09:47.746] [INFO] default - [GET /api/project body: {}]
-[2026-11-24T17:09:47.746] [INFO] default - [GET /api/project query: {"proj_key":"douyin"}]
-[2026-11-24T17:09:47.746] [INFO] default - [GET /api/project params: undefined]
-[2026-11-24T17:09:47.746] [INFO] default - [GET /api/project headers: {"host":"127.0.0.1:8080","accept-encoding":"gzip, deflate","user-agent":"node-superagent/3.8.3","s_t":"1795511386564","s_sign":"c71ebb546668324a589c1ecc6b935149","connection":"close"}]
-[2026-11-24T17:09:47.749] [INFO] default - [GET /api/project/list signature: c71ebb546668324a589c1ecc6b935149]
-[2026-11-24T17:09:47.749] [INFO] default - [GET /api/project/list body: {}]
-[2026-11-24T17:09:47.749] [INFO] default - [GET /api/project/list query: {}]
-[2026-11-24T17:09:47.749] [INFO] default - [GET /api/project/list params: undefined]
-[2026-11-24T17:09:47.749] [INFO] default - [GET /api/project/list headers: {"host":"127.0.0.1:8080","accept-encoding":"gzip, deflate","user-agent":"node-superagent/3.8.3","s_t":"1795511386564","s_sign":"c71ebb546668324a589c1ecc6b935149","connection":"close"}]
-[2026-11-24T17:09:47.753] [INFO] default - [GET /api/project/list signature: c71ebb546668324a589c1ecc6b935149]
-[2026-11-24T17:09:47.753] [INFO] default - [GET /api/project/list body: {}]
-[2026-11-24T17:09:47.753] [INFO] default - [GET /api/project/list query: {"proj_key":"douyin"}]
-[2026-11-24T17:09:47.753] [INFO] default - [GET /api/project/list params: undefined]
-[2026-11-24T17:09:47.753] [INFO] default - [GET /api/project/list headers: {"host":"127.0.0.1:8080","accept-encoding":"gzip, deflate","user-agent":"node-superagent/3.8.3","s_t":"1795511386564","s_sign":"c71ebb546668324a589c1ecc6b935149","connection":"close"}]
-[2026-11-24T17:09:54.818] [INFO] default - [GET /api/project signature: 0e12196b77bd63ee67deba7cd9cf35d7]
-[2026-11-24T17:09:54.818] [INFO] default - [GET /api/project body: {}]
-[2026-11-24T17:09:54.818] [INFO] default - [GET /api/project query: {}]
-[2026-11-24T17:09:54.818] [INFO] default - [GET /api/project params: undefined]
-[2026-11-24T17:09:54.818] [INFO] default - [GET /api/project headers: {"host":"127.0.0.1:8080","accept-encoding":"gzip, deflate","user-agent":"node-superagent/3.8.3","s_t":"1795511393670","s_sign":"0e12196b77bd63ee67deba7cd9cf35d7","connection":"close"}]
-[2026-11-24T17:09:54.836] [INFO] default - [GET /api/project signature: 0e12196b77bd63ee67deba7cd9cf35d7]
-[2026-11-24T17:09:54.836] [INFO] default - [GET /api/project body: {}]
-[2026-11-24T17:09:54.837] [INFO] default - [GET /api/project query: {"proj_key":"xxxxxxxxxx"}]
-[2026-11-24T17:09:54.837] [INFO] default - [GET /api/project params: undefined]
-[2026-11-24T17:09:54.837] [INFO] default - [GET /api/project headers: {"host":"127.0.0.1:8080","accept-encoding":"gzip, deflate","user-agent":"node-superagent/3.8.3","s_t":"1795511393670","s_sign":"0e12196b77bd63ee67deba7cd9cf35d7","connection":"close"}]
-[2026-11-24T17:09:54.841] [INFO] default - [GET /api/project signature: 0e12196b77bd63ee67deba7cd9cf35d7]
-[2026-11-24T17:09:54.841] [INFO] default - [GET /api/project body: {}]
-[2026-11-24T17:09:54.842] [INFO] default - [GET /api/project query: {"proj_key":"pdd"}]
-[2026-11-24T17:09:54.842] [INFO] default - [GET /api/project params: undefined]
-[2026-11-24T17:09:54.842] [INFO] default - [GET /api/project headers: {"host":"127.0.0.1:8080","accept-encoding":"gzip, deflate","user-agent":"node-superagent/3.8.3","s_t":"1795511393670","s_sign":"0e12196b77bd63ee67deba7cd9cf35d7","connection":"close"}]
-[2026-11-24T17:09:54.846] [INFO] default - [GET /api/project signature: 0e12196b77bd63ee67deba7cd9cf35d7]
-[2026-11-24T17:09:54.846] [INFO] default - [GET /api/project body: {}]
-[2026-11-24T17:09:54.846] [INFO] default - [GET /api/project query: {"proj_key":"taobao"}]
-[2026-11-24T17:09:54.846] [INFO] default - [GET /api/project params: undefined]
-[2026-11-24T17:09:54.846] [INFO] default - [GET /api/project headers: {"host":"127.0.0.1:8080","accept-encoding":"gzip, deflate","user-agent":"node-superagent/3.8.3","s_t":"1795511393670","s_sign":"0e12196b77bd63ee67deba7cd9cf35d7","connection":"close"}]
-[2026-11-24T17:09:54.850] [INFO] default - [GET /api/project signature: 0e12196b77bd63ee67deba7cd9cf35d7]
-[2026-11-24T17:09:54.850] [INFO] default - [GET /api/project body: {}]
-[2026-11-24T17:09:54.850] [INFO] default - [GET /api/project query: {"proj_key":"bilibili"}]
-[2026-11-24T17:09:54.850] [INFO] default - [GET /api/project params: undefined]
-[2026-11-24T17:09:54.850] [INFO] default - [GET /api/project headers: {"host":"127.0.0.1:8080","accept-encoding":"gzip, deflate","user-agent":"node-superagent/3.8.3","s_t":"1795511393670","s_sign":"0e12196b77bd63ee67deba7cd9cf35d7","connection":"close"}]
-[2026-11-24T17:09:54.853] [INFO] default - [GET /api/project signature: 0e12196b77bd63ee67deba7cd9cf35d7]
-[2026-11-24T17:09:54.853] [INFO] default - [GET /api/project body: {}]
-[2026-11-24T17:09:54.853] [INFO] default - [GET /api/project query: {"proj_key":"douyin"}]
-[2026-11-24T17:09:54.853] [INFO] default - [GET /api/project params: undefined]
-[2026-11-24T17:09:54.853] [INFO] default - [GET /api/project headers: {"host":"127.0.0.1:8080","accept-encoding":"gzip, deflate","user-agent":"node-superagent/3.8.3","s_t":"1795511393670","s_sign":"0e12196b77bd63ee67deba7cd9cf35d7","connection":"close"}]
-[2026-11-24T17:09:54.856] [INFO] default - [GET /api/project/list signature: 0e12196b77bd63ee67deba7cd9cf35d7]
-[2026-11-24T17:09:54.856] [INFO] default - [GET /api/project/list body: {}]
-[2026-11-24T17:09:54.856] [INFO] default - [GET /api/project/list query: {}]
-[2026-11-24T17:09:54.856] [INFO] default - [GET /api/project/list params: undefined]
-[2026-11-24T17:09:54.856] [INFO] default - [GET /api/project/list headers: {"host":"127.0.0.1:8080","accept-encoding":"gzip, deflate","user-agent":"node-superagent/3.8.3","s_t":"1795511393670","s_sign":"0e12196b77bd63ee67deba7cd9cf35d7","connection":"close"}]
-[2026-11-24T17:09:54.862] [INFO] default - [GET /api/project/list signature: 0e12196b77bd63ee67deba7cd9cf35d7]
-[2026-11-24T17:09:54.862] [INFO] default - [GET /api/project/list body: {}]
-[2026-11-24T17:09:54.862] [INFO] default - [GET /api/project/list query: {"proj_key":"pdd"}]
-[2026-11-24T17:09:54.862] [INFO] default - [GET /api/project/list params: undefined]
-[2026-11-24T17:09:54.862] [INFO] default - [GET /api/project/list headers: {"host":"127.0.0.1:8080","accept-encoding":"gzip, deflate","user-agent":"node-superagent/3.8.3","s_t":"1795511393670","s_sign":"0e12196b77bd63ee67deba7cd9cf35d7","connection":"close"}]
-[2026-11-24T17:09:54.865] [INFO] default - [GET /api/project/model_list signature: 0e12196b77bd63ee67deba7cd9cf35d7]
-[2026-11-24T17:09:54.866] [INFO] default - [GET /api/project/model_list body: {}]
-[2026-11-24T17:09:54.866] [INFO] default - [GET /api/project/model_list query: {}]
-[2026-11-24T17:09:54.866] [INFO] default - [GET /api/project/model_list params: undefined]
-[2026-11-24T17:09:54.866] [INFO] default - [GET /api/project/model_list headers: {"host":"127.0.0.1:8080","accept-encoding":"gzip, deflate","user-agent":"node-superagent/3.8.3","s_t":"1795511393670","s_sign":"0e12196b77bd63ee67deba7cd9cf35d7","connection":"close"}]
+[2026-12-03T15:09:13.105] [INFO] default - [viewController] query: {}
+[2026-12-03T15:09:13.106] [INFO] default - [viewController] params: {"page":"project-list"}
+[2026-12-03T15:09:13.109] [INFO] default - {"cause":{},"isOperational":true}
+[2026-12-03T15:09:13.109] [ERROR] default - [-- exception --]: OperationalError: template not found: dist/entry.project-list.tpl
+    at createTemplate (D:\aiAgentCourse\aiProject\elpis\node_modules\nunjucks\src\environment.js:234:15)
+    ... 14 lines matching cause stack trace ...
+    at new Promise (<anonymous>) {
+  cause: Error: template not found: dist/entry.project-list.tpl
+      at createTemplate (D:\aiAgentCourse\aiProject\elpis\node_modules\nunjucks\src\environment.js:234:15)
+      at next (D:\aiAgentCourse\aiProject\elpis\node_modules\nunjucks\src\lib.js:260:7)
+      at handle (D:\aiAgentCourse\aiProject\elpis\node_modules\nunjucks\src\environment.js:267:11)
+      at D:\aiAgentCourse\aiProject\elpis\node_modules\nunjucks\src\environment.js:276:9
+      at next (D:\aiAgentCourse\aiProject\elpis\node_modules\nunjucks\src\lib.js:258:7)
+      at Object.asyncIter (D:\aiAgentCourse\aiProject\elpis\node_modules\nunjucks\src\lib.js:263:3)
+      at Environment.getTemplate (D:\aiAgentCourse\aiProject\elpis\node_modules\nunjucks\src\environment.js:259:9)
+      at Environment.render (D:\aiAgentCourse\aiProject\elpis\node_modules\nunjucks\src\environment.js:295:10)
+      at Environment.promisified [as renderAsync] (D:\aiAgentCourse\aiProject\elpis\node_modules\bluebird\js\release\promisify.js:223:16)
+      at _callee$ (D:\aiAgentCourse\aiProject\elpis\node_modules\koa-nunjucks-2\compiled.js:109:64)
+      at tryCatch (D:\aiAgentCourse\aiProject\elpis\node_modules\regenerator-runtime\runtime.js:62:40)
+      at Generator.invoke [as _invoke] (D:\aiAgentCourse\aiProject\elpis\node_modules\regenerator-runtime\runtime.js:296:22)
+      at prototype.<computed> [as next] (D:\aiAgentCourse\aiProject\elpis\node_modules\regenerator-runtime\runtime.js:114:21)
+      at step (D:\aiAgentCourse\aiProject\elpis\node_modules\babel-runtime\helpers\asyncToGenerator.js:17:30)
+      at D:\aiAgentCourse\aiProject\elpis\node_modules\babel-runtime\helpers\asyncToGenerator.js:35:14
+      at new Promise (<anonymous>),
+  isOperational: true
+}
+[2026-12-03T15:09:13.111] [ERROR] default - [-- exception --]: undefined template not found: dist/entry.project-list.tpl undefined
+[2026-12-03T15:09:13.188] [INFO] default - [viewController] query: {}
+[2026-12-03T15:09:13.188] [INFO] default - [viewController] params: {"page":"dashboard"}
+[2026-12-03T15:09:13.189] [INFO] default - {"cause":{},"isOperational":true}
+[2026-12-03T15:09:13.189] [ERROR] default - [-- exception --]: OperationalError: template not found: dist/entry.dashboard.tpl
+    at createTemplate (D:\aiAgentCourse\aiProject\elpis\node_modules\nunjucks\src\environment.js:234:15)
+    ... 14 lines matching cause stack trace ...
+    at new Promise (<anonymous>) {
+  cause: Error: template not found: dist/entry.dashboard.tpl
+      at createTemplate (D:\aiAgentCourse\aiProject\elpis\node_modules\nunjucks\src\environment.js:234:15)
+      at next (D:\aiAgentCourse\aiProject\elpis\node_modules\nunjucks\src\lib.js:260:7)
+      at handle (D:\aiAgentCourse\aiProject\elpis\node_modules\nunjucks\src\environment.js:267:11)
+      at D:\aiAgentCourse\aiProject\elpis\node_modules\nunjucks\src\environment.js:276:9
+      at next (D:\aiAgentCourse\aiProject\elpis\node_modules\nunjucks\src\lib.js:258:7)
+      at Object.asyncIter (D:\aiAgentCourse\aiProject\elpis\node_modules\nunjucks\src\lib.js:263:3)
+      at Environment.getTemplate (D:\aiAgentCourse\aiProject\elpis\node_modules\nunjucks\src\environment.js:259:9)
+      at Environment.render (D:\aiAgentCourse\aiProject\elpis\node_modules\nunjucks\src\environment.js:295:10)
+      at Environment.promisified [as renderAsync] (D:\aiAgentCourse\aiProject\elpis\node_modules\bluebird\js\release\promisify.js:223:16)
+      at _callee$ (D:\aiAgentCourse\aiProject\elpis\node_modules\koa-nunjucks-2\compiled.js:109:64)
+      at tryCatch (D:\aiAgentCourse\aiProject\elpis\node_modules\regenerator-runtime\runtime.js:62:40)
+      at Generator.invoke [as _invoke] (D:\aiAgentCourse\aiProject\elpis\node_modules\regenerator-runtime\runtime.js:296:22)
+      at prototype.<computed> [as next] (D:\aiAgentCourse\aiProject\elpis\node_modules\regenerator-runtime\runtime.js:114:21)
+      at step (D:\aiAgentCourse\aiProject\elpis\node_modules\babel-runtime\helpers\asyncToGenerator.js:17:30)
+      at D:\aiAgentCourse\aiProject\elpis\node_modules\babel-runtime\helpers\asyncToGenerator.js:35:14
+      at new Promise (<anonymous>),
+  isOperational: true
+}
+[2026-12-03T15:09:13.190] [ERROR] default - [-- exception --]: undefined template not found: dist/entry.dashboard.tpl undefined
+[2026-12-03T15:09:28.757] [INFO] default - [viewController] query: {}
+[2026-12-03T15:09:28.757] [INFO] default - [viewController] params: {"page":"project-list"}
+[2026-12-03T15:09:28.758] [INFO] default - {"cause":{},"isOperational":true}
+[2026-12-03T15:09:28.758] [ERROR] default - [-- exception --]: OperationalError: template not found: dist/entry.project-list.tpl
+    at createTemplate (D:\aiAgentCourse\aiProject\elpis\node_modules\nunjucks\src\environment.js:234:15)
+    ... 14 lines matching cause stack trace ...
+    at new Promise (<anonymous>) {
+  cause: Error: template not found: dist/entry.project-list.tpl
+      at createTemplate (D:\aiAgentCourse\aiProject\elpis\node_modules\nunjucks\src\environment.js:234:15)
+      at next (D:\aiAgentCourse\aiProject\elpis\node_modules\nunjucks\src\lib.js:260:7)
+      at handle (D:\aiAgentCourse\aiProject\elpis\node_modules\nunjucks\src\environment.js:267:11)
+      at D:\aiAgentCourse\aiProject\elpis\node_modules\nunjucks\src\environment.js:276:9
+      at next (D:\aiAgentCourse\aiProject\elpis\node_modules\nunjucks\src\lib.js:258:7)
+      at Object.asyncIter (D:\aiAgentCourse\aiProject\elpis\node_modules\nunjucks\src\lib.js:263:3)
+      at Environment.getTemplate (D:\aiAgentCourse\aiProject\elpis\node_modules\nunjucks\src\environment.js:259:9)
+      at Environment.render (D:\aiAgentCourse\aiProject\elpis\node_modules\nunjucks\src\environment.js:295:10)
+      at Environment.promisified [as renderAsync] (D:\aiAgentCourse\aiProject\elpis\node_modules\bluebird\js\release\promisify.js:223:16)
+      at _callee$ (D:\aiAgentCourse\aiProject\elpis\node_modules\koa-nunjucks-2\compiled.js:109:64)
+      at tryCatch (D:\aiAgentCourse\aiProject\elpis\node_modules\regenerator-runtime\runtime.js:62:40)
+      at Generator.invoke [as _invoke] (D:\aiAgentCourse\aiProject\elpis\node_modules\regenerator-runtime\runtime.js:296:22)
+      at prototype.<computed> [as next] (D:\aiAgentCourse\aiProject\elpis\node_modules\regenerator-runtime\runtime.js:114:21)
+      at step (D:\aiAgentCourse\aiProject\elpis\node_modules\babel-runtime\helpers\asyncToGenerator.js:17:30)
+      at D:\aiAgentCourse\aiProject\elpis\node_modules\babel-runtime\helpers\asyncToGenerator.js:35:14
+      at new Promise (<anonymous>),
+  isOperational: true
+}
+[2026-12-03T15:09:28.759] [ERROR] default - [-- exception --]: undefined template not found: dist/entry.project-list.tpl undefined
+[2026-12-03T15:09:28.834] [INFO] default - [viewController] query: {}
+[2026-12-03T15:09:28.834] [INFO] default - [viewController] params: {"page":"dashboard"}
+[2026-12-03T15:09:28.835] [INFO] default - {"cause":{},"isOperational":true}
+[2026-12-03T15:09:28.835] [ERROR] default - [-- exception --]: OperationalError: template not found: dist/entry.dashboard.tpl
+    at createTemplate (D:\aiAgentCourse\aiProject\elpis\node_modules\nunjucks\src\environment.js:234:15)
+    ... 14 lines matching cause stack trace ...
+    at new Promise (<anonymous>) {
+  cause: Error: template not found: dist/entry.dashboard.tpl
+      at createTemplate (D:\aiAgentCourse\aiProject\elpis\node_modules\nunjucks\src\environment.js:234:15)
+      at next (D:\aiAgentCourse\aiProject\elpis\node_modules\nunjucks\src\lib.js:260:7)
+      at handle (D:\aiAgentCourse\aiProject\elpis\node_modules\nunjucks\src\environment.js:267:11)
+      at D:\aiAgentCourse\aiProject\elpis\node_modules\nunjucks\src\environment.js:276:9
+      at next (D:\aiAgentCourse\aiProject\elpis\node_modules\nunjucks\src\lib.js:258:7)
+      at Object.asyncIter (D:\aiAgentCourse\aiProject\elpis\node_modules\nunjucks\src\lib.js:263:3)
+      at Environment.getTemplate (D:\aiAgentCourse\aiProject\elpis\node_modules\nunjucks\src\environment.js:259:9)
+      at Environment.render (D:\aiAgentCourse\aiProject\elpis\node_modules\nunjucks\src\environment.js:295:10)
+      at Environment.promisified [as renderAsync] (D:\aiAgentCourse\aiProject\elpis\node_modules\bluebird\js\release\promisify.js:223:16)
+      at _callee$ (D:\aiAgentCourse\aiProject\elpis\node_modules\koa-nunjucks-2\compiled.js:109:64)
+      at tryCatch (D:\aiAgentCourse\aiProject\elpis\node_modules\regenerator-runtime\runtime.js:62:40)
+      at Generator.invoke [as _invoke] (D:\aiAgentCourse\aiProject\elpis\node_modules\regenerator-runtime\runtime.js:296:22)
+      at prototype.<computed> [as next] (D:\aiAgentCourse\aiProject\elpis\node_modules\regenerator-runtime\runtime.js:114:21)
+      at step (D:\aiAgentCourse\aiProject\elpis\node_modules\babel-runtime\helpers\asyncToGenerator.js:17:30)
+      at D:\aiAgentCourse\aiProject\elpis\node_modules\babel-runtime\helpers\asyncToGenerator.js:35:14
+      at new Promise (<anonymous>),
+  isOperational: true
+}
+[2026-12-03T15:09:28.835] [ERROR] default - [-- exception --]: undefined template not found: dist/entry.dashboard.tpl undefined
+[2026-12-03T15:09:47.522] [INFO] default - [viewController] query: {}
+[2026-12-03T15:09:47.523] [INFO] default - [viewController] params: {"page":"project-list"}
+[2026-12-03T15:09:47.590] [INFO] default - [viewController] query: {}
+[2026-12-03T15:09:47.590] [INFO] default - [viewController] params: {"page":"dashboard"}
+[2026-12-03T15:19:34.181] [INFO] default - [GET /api/project/model_list signature: 46a091e087e089f8a6100f177e608362]
+[2026-12-03T15:19:34.182] [INFO] default - [GET /api/project/model_list body: {}]
+[2026-12-03T15:19:34.182] [INFO] default - [GET /api/project/model_list query: {"proj_key":"all"}]
+[2026-12-03T15:19:34.182] [INFO] default - [GET /api/project/model_list params: undefined]
+[2026-12-03T15:19:34.182] [INFO] default - [GET /api/project/model_list headers: {"host":"127.0.0.1:8081","connection":"keep-alive","s_t":"1796282374124","s_sign":"46a091e087e089f8a6100f177e608362","accept":"*/*","accept-language":"*","sec-fetch-mode":"cors","user-agent":"node","accept-encoding":"gzip, deflate"}]
+[2026-12-03T15:19:34.215] [INFO] default - [GET /api/proj/prodect/list signature: 46a091e087e089f8a6100f177e608362]
+[2026-12-03T15:19:34.215] [INFO] default - [GET /api/proj/prodect/list body: {}]
+[2026-12-03T15:19:34.215] [INFO] default - [GET /api/proj/prodect/list query: {"page":"1","size":"50"}]
+[2026-12-03T15:19:34.215] [INFO] default - [GET /api/proj/prodect/list params: undefined]
+[2026-12-03T15:19:34.216] [INFO] default - [GET /api/proj/prodect/list headers: {"host":"127.0.0.1:8081","connection":"keep-alive","s_t":"1796282374124","s_sign":"46a091e087e089f8a6100f177e608362","accept":"*/*","accept-language":"*","sec-fetch-mode":"cors","user-agent":"node","accept-encoding":"gzip, deflate"}]
+[2026-12-03T15:19:34.224] [INFO] default - [GET /api/proj/prodect/list signature: 46a091e087e089f8a6100f177e608362]
+[2026-12-03T15:19:34.224] [INFO] default - [GET /api/proj/prodect/list body: {}]
+[2026-12-03T15:19:34.224] [INFO] default - [GET /api/proj/prodect/list query: {"page":"1","size":"50"}]
+[2026-12-03T15:19:34.224] [INFO] default - [GET /api/proj/prodect/list params: undefined]
+[2026-12-03T15:19:34.224] [INFO] default - [GET /api/proj/prodect/list headers: {"host":"127.0.0.1:8081","connection":"keep-alive","s_t":"1796282374124","s_sign":"46a091e087e089f8a6100f177e608362","proj_key":"pdd","accept":"*/*","accept-language":"*","sec-fetch-mode":"cors","user-agent":"node","accept-encoding":"gzip, deflate"}]
