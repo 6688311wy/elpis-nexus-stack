@@ -1,30 +1,28 @@
 <template>
     <div class="schema-table">
         <!-- schema-table (组件 widget) -->
-        <el-table class="table">
-            <el-table v-if="schema && schema.properties" v-loading="loading" :data="tableData" class="table">
-                <!-- 表格列 -->
-                <template v-for="(schemaItem, key) in schema.properties">
-                    <el-table-column v-if="schemaItem.option.visible !== false" :key="key" :prop="key"
-                        :label="schemaItem.label" v-bind="schemaItem.option">
-                    </el-table-column>
-                </template>
-                <!-- 自定义操作列 -->
-                <el-table-column v-if="buttons?.length > 0" label="操作" :width="operationWidth" fixed="right">
-                    <template #default="scope">
-                        <el-button v-for="(item, index) in buttons" :key="index" v-bind="item" link
-                            @click="operationHandler({ btnConfig: item, rowData: scope.row })">
-                            {{ item.label }}
-                        </el-button>
-                    </template>
+        <el-table v-if="schema && schema.properties" v-loading="loading" :data="tableData" class="table">
+            <!-- 表格列 -->
+            <template v-for="(schemaItem, key) in schema.properties">
+                <el-table-column v-if="schemaItem.option?.visible !== false" :key="key" :prop="key"
+                    :label="schemaItem.label" v-bind="schemaItem.option">
                 </el-table-column>
-            </el-table>
+            </template>
+            <!-- 自定义操作列 -->
+            <el-table-column v-if="buttons?.length > 0" label="操作" :width="operationWidth" fixed="right">
+                <template #default="scope">
+                    <el-button v-for="(item, index) in buttons" :key="index" v-bind="item" link
+                        @click="operationHandler({ btnConfig: item, rowData: scope.row })">
+                        {{ item.label }}
+                    </el-button>
+                </template>
+            </el-table-column>
         </el-table>
         <!-- 分页 -->
-        <el-row class="pagination">
-            <el-pagination :current-page.sync="currentPage" :page-size.sync="pageSize" :page-sizes="[10, 20, 30, 40]"
-                :total="total" layout="total, sizes, prev, pager, next, jumper" @current-change="OnCurrentPageChange"
-                @size-change="OnPageSizeChange">
+        <el-row justify="end" class="pagination">
+            <el-pagination :current-page="currentPage" :page-size="pageSize"
+                :page-sizes="[10, 20, 30, 40]" :total="total" layout="total, sizes, prev, pager, next, jumper"
+                @current-change="OnCurrentPageChange" @size-change="OnPageSizeChange">
             </el-pagination>
         </el-row>
     </div>

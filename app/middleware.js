@@ -32,5 +32,6 @@ module.exports = (app) => {
     // 引入 API 参数校验
     app.use(app.middlewares.apiParamsVerify);
 
-    
+    // 引入项目头处理中间件
+    app.use(app.middlewares.projectHandler);
 }

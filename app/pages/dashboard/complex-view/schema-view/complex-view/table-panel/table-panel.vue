@@ -15,7 +15,7 @@
 </template>
 <script setup>
 import { ref, inject } from 'vue';
-import { ElNotification } from 'element-plus';
+import { ElMessageBox, ElNotification } from 'element-plus';
 import $curl from '$common/curl.js';
 import SchemaTable from '$widgets/schema-table/schema-table.vue';
 const emit = defineEmits(['operate']);
@@ -31,6 +31,7 @@ const EventHandlerMap = {
     remove: removeData,
 }
 const operationHandler = ({ btnConfig, rowData }) => {
+    console.log('新增', );
     const { eventKey } = btnConfig;
     // 解释一下：根据eventKey调用对应的EventHandler函数，如果不存在则触发operate事件
     if (EventHandlerMap[eventKey]) {
@@ -40,17 +41,16 @@ const operationHandler = ({ btnConfig, rowData }) => {
     }
 }
 
-
 function removeData({ btnConfig, rowData }) {
     const { eventOption } = btnConfig;
     //判断没有btnConfig.params参数，则return
     if (!eventOption?.params) {
         return;
     }
-    const { params } = btnConfig;
+    const { params } = eventOption;
     const removeKey = Object.keys(params)[0];//删除的行数据的key值
     let removeValue;
-    const removeValueList = removeKey.split('::'); //删除的行数据的key值，可能为 schema:tableKey 格式
+    const removeValueList = params[removeKey].split('::'); //删除的行数据的key值，可能为 schema:tableKey 格式
     if (removeValueList[0] === 'schema' && removeValueList[1]) { //如果为 schema:tableKey 格式，则从table中找相应的字段
         removeValue = rowData[removeValueList[1]];
     }

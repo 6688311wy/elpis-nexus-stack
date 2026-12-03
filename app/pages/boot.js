@@ -6,7 +6,7 @@ import pinia from '$store'; // 引入 pinia 状态管理库
 import './asserts/custom.css'; // 引入自定义样式文件
 import 'element-plus/theme-chalk/dark/css-vars.css' // 引入elementUI组件库的暗黑主题样式
 
-import { createRouter, createWebHashHistory } from 'vue-router';
+import { createRouter, createWebHistory } from 'vue-router';
 /**
  * vue 页面主入口，用于启动vue
  * @params pageComponent vue 入口组件,这个页面的目的：vue初始化文件整合在这里，在这个文件启动vue应用
@@ -33,7 +33,7 @@ export default (pageComponent, { routes, libs } = {}) => {
     // 页面路由
     if (routes && routes.length > 0) {
         const router = createRouter({
-            history: createWebHashHistory(), //采用哈希模式，不部署到服务器时，需要在地址栏添加#号
+            history: createWebHistory(), // 采用hash模式，与页面访问地址中的 # 路由保持一致
             routes
         });
         app.use(router);
