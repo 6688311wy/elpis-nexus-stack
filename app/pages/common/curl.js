@@ -23,7 +23,7 @@ const curl = ({
         s_t: st,
         s_sign: md5(`${signKey}_${st}`),
     };
-    if( url.indexOf('/api/proj') > -1 && window.projKey){
+    if( url.indexOf('/api/proj/') > -1 && window.projKey){
         dtoHeaders.proj_key = window.projKey;
     }
 

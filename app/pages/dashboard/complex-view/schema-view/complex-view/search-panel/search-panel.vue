@@ -1,4 +1,5 @@
 <template>
+	<!-- search-panel 相当于一个中间桥梁 -->
 	<el-card class="search-panel">
 		<schema-search-bar
 			:schema="searchSchema"
@@ -11,7 +12,7 @@
 
 <script setup>
 import { inject } from 'vue';
-// import SchemaSearchBar from '$widgets/schema-search-bar/schema-search-bar.vue';
+import SchemaSearchBar from '$widgets/schema-search-bar/schema-search-bar.vue';
 const { searchSchema } = inject('schemaViewData');
 
 const emit = defineEmits([ 'search' ]);
@@ -31,7 +32,7 @@ const onReset = () => {
 
 <style lang="less" scoped>
 .search-panel {
-	margin: 10px 10px 0 10px;
+	margin: 10px;
 }
 :deep(.el-card__body) {
 	padding-bottom: 2px;		

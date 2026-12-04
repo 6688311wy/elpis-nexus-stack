@@ -55,7 +55,16 @@
                                             tableOption:{
                                                 ...elTableColumnConfig, //标准 el-table-column 配置
                                                 toFixed: 2, //保留小数位数，默认2
-                                                visible: true, //是否在表格中显示，默认true,false或不配置时，表示不在表单中显示
+                                                visible: true, //是否在表格中显示，默认true,false时，表示不在表格中显示
+                                            },
+                                            //字段在 search-bar 中相关配置
+                                            searchOption:{
+                                                ...eleComponentConfig, //标准 el-component-column 配置
+                                                comType: '', //配置组件类型 input/select/number/date...
+                                                default:'', //默认值
+
+                                                // comType === 'select' 时，需要配置 enumList
+                                                enumList: [], //下拉可选项
                                             }
                                         },
                                     }
@@ -83,7 +92,7 @@
                                         ...elButtonConfig, //标准 el-button 配置
                                     }, ...], //表格行按钮配置
                                 }, //表格配置信息
-                                searchConfig: {}, //搜索配置信息
+                                searchConfig: {}, // search-bar搜索配置信息
                                 components: {}, //模块组件
                             }, //schema模块的配置信息
 
