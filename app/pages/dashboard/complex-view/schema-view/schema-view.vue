@@ -2,7 +2,9 @@
 	<el-row class="schema-view">
 		<search-panel v-if="searchSchema?.properties && Object.keys(searchSchema.properties).length > 0"
 			@search="onSearch"></search-panel>
+			
 		<table-panel ref="tablePanelRef" @operate="operationHandler"></table-panel>
+
 		<component v-for="(item, key) in components" :key="key" :is="ComponentConfig[key]?.component" ref="comListRef"
 			@command="onComponentCommand"></component>
 	</el-row>
@@ -24,10 +26,10 @@ const {
 	components
 } = useSchema();
 
-// const apiParmas = ref({});
+const apiParmas = ref({});
 provide('schemaViewData', {
 	api,
-	// apiParmas,
+	apiParmas,
 	tableSchema,
 	tableConfig,
 	searchSchema,
@@ -39,7 +41,7 @@ const tablePanelRef = ref(null);
 const comListRef = ref([]);
 
 const onSearch = (searchValObj) => {
-	// apiParmas.value = searchValObj;
+	apiParmas.value = searchValObj || {};
 }
 
 // table 事件映射

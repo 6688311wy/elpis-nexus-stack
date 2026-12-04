@@ -8,7 +8,7 @@
             </el-button>
         </el-row>
         <!-- schema-table (组件 widget) -->
-        <schema-table ref="schemaTableRef" :schema="tableSchema" :api="api"
+        <schema-table ref="schemaTableRef" :schema="tableSchema" :api="api" :apiParmas="apiParmas"
             :buttons="tableConfig?.rowButtons ?? []" @operate="operationHandler">
         </schema-table>
     </el-card>
@@ -22,6 +22,7 @@ const emit = defineEmits(['operate']);
 
 const {
     api,
+    apiParmas,
     tableSchema,
     tableConfig,
 } = inject('schemaViewData')

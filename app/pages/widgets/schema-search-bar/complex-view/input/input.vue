@@ -1,0 +1,36 @@
+<template>
+    <!-- v-bind是为了透传search-bar 中相关配置 -->
+    <el-input v-model="dtoValue" v-bind="schema.option" placeholder="请输入" class="input"></el-input>
+</template>
+<script setup>
+import { ref, onMounted } from 'vue';
+const { schemaKey, schema } = defineProps({
+    schemaKey: String,
+    schema: Object,
+})
+
+const emit = defineEmits(['loaded']);
+const dtoValue = ref(); //初始化值,判断初始值是否存在,可以判断到是有没有参数
+const getValue = () => {
+    return dtoValue.value !== undefined ? {
+        [schemaKey]: dtoValue.value
+    } : {};
+}
+onMounted(() => {
+    reset();
+    emit('loaded');
+});
+
+const reset = () => {
+    dtoValue.value = schema?.option?.default;
+}
+defineExpose({
+    getValue,
+    reset
+})
+</script>
+<style lang="less" scoped>
+.el-input__inner {
+    width: 100%;
+}
+</style>
