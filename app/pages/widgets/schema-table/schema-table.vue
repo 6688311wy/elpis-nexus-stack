@@ -31,40 +31,16 @@
 import { ref, toRefs, onMounted, computed, watch, nextTick } from 'vue';
 import $curl from '$common/curl.js';
 const props = defineProps({
-    /**
-     * schema表格配置信息,接口如下：
-     * { 
-        type: 'object',
-        properties: {
-                    key: {
-                        ...schema, //标准 schema 配置
-                        type: '', //字段类型
-                        label: '', //字段中文名
-                        //字段在table中的相关配置
-                        option:{
-                                ...elTableColumnConfig, //标准 el-table-column 配置
-                                visible: true, //是否在表格中显示，默认true,false或不配置时，表示不在表单中显示
-                        }
-                    },
-                }
-        }
-     */
+    /** schema 表格配置 */
     schema: Object,
-    /** 表格数据源api */
+    /** 数据源 api，如 /api/proj/prodect */
     api: String,
-    /**
-     * buttons操作按钮相关配置，结构如下：
-     * {
-     *     label: '', //按钮中文名
-     *     eventKey: '', //按钮事件名
-     *     eventOption: {}, //按钮事件具体配置
-     *     ...elButtonConfig, //标准 el-button 配置
-     * }
-     */
-
+    /** 搜索参数（上层 schema-view 通过 provide 透传） */
+    apiParmas: Object,
+    /** 行操作按钮 */
     buttons: Array,
 });
-const { schema, api, buttons } = toRefs(props);
+const { schema, api, apiParmas, buttons } = toRefs(props);
 const loading = ref(false);
 const tableData = ref([]);
 const currentPage = ref(1);
@@ -84,7 +60,7 @@ onMounted(() => {
     initData();
 })
 
-watch([schema, api], () => {
+watch([schema, api, apiParmas], () => {
     initData();
 }, { deep: true })
 
@@ -108,15 +84,15 @@ const loadTableData = async () => {
 
 const fetchTableData = async () => {
     if (!api.value) { return }
-    // if (loading.value) { return; } //请求没回来不能重复发请求。防止重复请求
     showLoading();
-    // 请求table数据
+    // 请求table数据，合并搜索参数
     const res = await $curl({
         method: 'get',
         url: `${api.value}/list`,
         query: {
             page: currentPage.value,
             size: pageSize.value,
+            ...(apiParmas?.value || {}),
         }
     })
     hideLoading();

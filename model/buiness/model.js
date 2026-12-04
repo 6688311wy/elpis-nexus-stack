@@ -19,13 +19,17 @@ module.exports = {
                             tableOption: {
                                 width: 200,
                                 'show-overflow-tooltip': true
-                            }
+                            },
                         },
                         prodect_name: {
                             type: 'string',
                             label: '商品名称',
                             tableOption: {
                                 width: 200,
+                            },
+                            searchOption: {
+                                comType: 'input',
+                                placeholder: '请输入商品名称'
                             }
                         },
                         price: {
@@ -33,6 +37,24 @@ module.exports = {
                             label: '商品价格',
                             tableOption: {
                                 width: 200,
+                            },
+                            searchOption: {
+                                comType: 'select',
+                                placeholder: '请选择价格',
+                                enumList: [
+                                    {
+                                        label: 39.9,
+                                        value: 39.9,
+                                    },
+                                    {
+                                        label: 199,
+                                        value: 199,
+                                    },
+                                    {
+                                        label: 799,
+                                        value: 799,
+                                    },
+                                ]
                             }
                         },
                         inventory: {
