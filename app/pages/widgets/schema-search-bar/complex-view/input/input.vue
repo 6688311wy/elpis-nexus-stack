@@ -12,8 +12,9 @@ const { schemaKey, schema } = defineProps({
 const emit = defineEmits(['loaded']);
 const dtoValue = ref(); //初始化值,判断初始值是否存在,可以判断到是有没有参数
 const getValue = () => {
-    return dtoValue.value !== undefined ? {
-        [schemaKey]: dtoValue.value
+    const value = dtoValue.value;
+    return value !== undefined && value !== null && value !== '' ? {
+        [schemaKey]: value
     } : {};
 }
 onMounted(() => {
