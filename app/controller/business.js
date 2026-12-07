@@ -32,6 +32,7 @@ module.exports = (app) => {
             }
             this.success(ctx, productList, size, page, size);
         }
+
         remove(ctx) {
             const { prodect_id: prodectId } = ctx.request.body;
             this.success(ctx, {
@@ -39,5 +40,28 @@ module.exports = (app) => {
                 prodect_id: prodectId,
             });
         }
+
+        getProdectEnumList(ctx) {
+            this.success(ctx, [
+                {
+                    label: '全部',
+                    value: '',
+                },
+                {
+                    label: `${ctx.projKey} -大前端面试宝典`,
+                    value: `${ctx.projKey} 大前端面试宝典`,
+                },
+                {
+                    label: `${ctx.projKey} -前端求职之道`,
+                    value: `${ctx.projKey} 前端求职之道`,
+                },
+                {
+                    label: `${ctx.projKey} -大前端全栈实践`,
+                    value: `${ctx.projKey} 大前端全栈实践`,
+                },
+            ]);
+        }
+
+
     }
 }

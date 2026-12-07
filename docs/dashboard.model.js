@@ -65,6 +65,9 @@
 
                                                 // comType === 'select' 时，需要配置 enumList
                                                 enumList: [], //下拉可选项
+
+                                                // comType === 'dynamicSelect' 时，
+                                                api: '',
                                             }
                                         },
                                     }

@@ -86,6 +86,9 @@ defineExpose({
     .select{
         width: 200px;
     }
+    .dynamic-select{
+        width: 200px;
+    }
     
     .search-btn {
         width: 100px;

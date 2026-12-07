@@ -28,8 +28,8 @@ module.exports = {
                                 width: 200,
                             },
                             searchOption: {
-                                comType: 'input',
-                                placeholder: '请输入商品名称'
+                                comType: 'dynamicSelect',
+                                api: '/api/proj/prodect_enum/list',
                             }
                         },
                         price: {
@@ -40,8 +40,12 @@ module.exports = {
                             },
                             searchOption: {
                                 comType: 'select',
-                                placeholder: '请选择价格',
+                                placeholder: '全部',
                                 enumList: [
+                                    {
+                                        label: '-999',
+                                        value: '',
+                                    },
                                     {
                                         label: 39.9,
                                         value: 39.9,
@@ -62,6 +66,10 @@ module.exports = {
                             label: '商品库存',
                             tableOption: {
                                 width: 200,
+                            },
+                            searchOption: {
+                                comType: 'input',
+                                placeholder: '请输入库存',
                             }
                         },
                         create_time: {
@@ -69,6 +77,9 @@ module.exports = {
                             label: '创建时间',
                             tableOption: {
                                 width: 400
+                            },
+                            searchOption: {
+                                comType: 'dateRange',
                             }
                         },
                     }
