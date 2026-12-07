@@ -1,5 +1,7 @@
 import input from './complex-view/input/input.vue';
 import select from './complex-view/select/select.vue';
+import dynamicSelect from './complex-view/dynamic-select/dynamic-select.vue';
+import dateRange from './complex-view/date-range/date-range.vue';
 
  const SearchItemConfig = {
     input:{
@@ -7,7 +9,13 @@ import select from './complex-view/select/select.vue';
     },
     select: {
         component: select,
-    }
+    },
+    dynamicSelect: {
+        component: dynamicSelect,
+    },
+    dateRange: {
+        component: dateRange,
+    },
 }
 
 export default SearchItemConfig;
