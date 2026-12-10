@@ -3,7 +3,7 @@
 		<search-panel v-if="searchSchema?.properties && Object.keys(searchSchema.properties).length > 0"
 			@search="onSearch"></search-panel>
 			
-		<table-panel ref="tablePanelRef" @operate="operationHandler"></table-panel>
+		<table-panel ref="tablePanelRef" @operate="onTableOperate"></table-panel>
 
 		<component v-for="(item, key) in components" :key="key" :is="ComponentConfig[key]?.component" ref="comListRef"
 			@command="onComponentCommand"></component>
@@ -48,7 +48,7 @@ const onSearch = (searchValObj) => {
 const EventHandlerMap = {
 	showComponent: showComponent
 }
-const operationHandler = ({ btnConfig, rowData }) => {
+const onTableOperate = ({ btnConfig, rowData }) => {
 	const { eventKey } = btnConfig;
 	if (EventHandlerMap[eventKey]) {
 		EventHandlerMap[eventKey]({ btnConfig, rowData })

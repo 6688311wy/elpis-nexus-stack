@@ -88,25 +88,36 @@ module.exports = {
                     headerButtons: [{
                         label: '新增商品',
                         eventKey: 'showComponent',
+                        eventOption: {
+                            comName: 'createForm',
+
+                        },
                         type: 'primary',
                         plain: true,
                     }],
-                    rowButtons: [{
-                        label: '修改',
-                        eventKey: 'showComponent',
-                        type: 'warning',
-                    },
-                    {
-                        label: '删除',
-                        eventKey: 'remove',
-                        type: 'danger',
-                        eventOption: {
-                            params: {
-                                prodect_id: 'schema::prodect_id'
+                    rowButtons: [
+                        {
+                            label: '修改',
+                            eventKey: 'showComponent',
+                            type: 'warning',
+                        },
+                        {
+                            label: '删除',
+                            eventKey: 'remove',
+                            type: 'danger',
+                            eventOption: {
+                                params: {
+                                    prodect_id: 'schema::prodect_id'
+                                }
                             }
-                        }
-                    }]
-                }
+                        }]
+                },
+                componentConfig: {
+                    createForm: {
+                        title: '新增商品',
+                        saveBtnText: '新增商品',
+                    }
+                },
             }
         },
         {

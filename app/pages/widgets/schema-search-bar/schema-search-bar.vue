@@ -7,7 +7,7 @@
             :label="schemaItem.label">
         <!-- 展示子组件 -->
         <component
-            :ref="handleSearchComList"
+            :ref="searchComList"
             :is="SearchItemConfig[schemaItem.option?.comType].component"
             :schemaKey="key"
             :schema="schemaItem"
@@ -18,7 +18,7 @@
         <!-- 操作区域 -->
         <el-form-item>
             <el-button plain type="primary" @click="search" class="search-btn">查询</el-button>
-            <el-button plain type="primary" @click="reset" class="reset-btn">重置</el-button>
+            <el-button plain @click="reset" class="reset-btn">重置</el-button>
         </el-form-item>
 
     </el-form>
@@ -40,9 +40,6 @@ watch(schema, () => {
 }, { deep: true });
 
 const searchComList = ref([]);
-const handleSearchComList = (comRef) => {
-    searchComList.value.push(comRef);
-}
 
 const getValue = () => {
     let dtoObj = {};
@@ -82,21 +79,23 @@ defineExpose({
 <style lang="less" scoped>
 .schema-search-bar {
     min-width: 500px;
+    .input{
+        width: 150px;
+    }
 
     .select{
-        width: 200px;
+        width: 150px;
     }
     .dynamic-select{
-        width: 200px;
+        width: 150px;
     }
     
     .search-btn {
-        width: 100px;
+        width: 80px;
         margin-right: 10px;
     }
     .reset-btn {
-        width: 100px;
-        margin-right: 10px;
+        width: 80px;
     }
 }
 </style>

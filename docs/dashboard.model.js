@@ -77,13 +77,15 @@
                                                 visible: true, //是否在表单中显示，默认true，false时，表示不在表单中显示
                                                 disabled: false, //是否禁用，默认false，true时，表示禁用该控件
                                                 default: '', //默认值
-                                                
+
                                                 // comType === 'select' 时，需要配置 enumList
                                                 enumList: [], //枚举列表
-                                               
+
                                             }
                                         },
-                                    }
+                                        ...
+                                    },
+                                    required: [], //标记哪些字段是必填项
                                 },
                                 // table相关配置
                                 tableConfig: {
@@ -94,7 +96,7 @@
                                         eventOption: {
                                             //当 eventKey === 'showComponent' 时，需要配置 comName
                                             comName: '', //组件名称
-                                        }, 
+                                        },
                                         ...elButtonConfig, //标准 el-button 配置
                                     }, ...], //表格头部按钮配置
 
@@ -113,7 +115,7 @@
                                     }, ...], //表格行按钮配置
                                 }, //表格配置信息
 
-                                 // search-bar搜索配置信息
+                                // search-bar搜索配置信息
                                 searchConfig: {},
 
                                 // 动态组件 相关配置
