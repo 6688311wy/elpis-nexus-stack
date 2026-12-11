@@ -123,6 +123,6 @@ export const useSchema = function () {
         tableConfig,
         searchSchema,
         searchConfig,
-        components
+        components,
     }
 }
