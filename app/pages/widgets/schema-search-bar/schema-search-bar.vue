@@ -76,7 +76,7 @@ defineExpose({
 })
 </script>
 
-<style lang="less" scoped>
+<style lang="less">
 .schema-search-bar {
     min-width: 500px;
     .input{
@@ -89,7 +89,6 @@ defineExpose({
     .dynamic-select{
         width: 150px;
     }
-    
     .search-btn {
         width: 80px;
         margin-right: 10px;

@@ -78,6 +78,7 @@ const onComponentCommand = (data) => {
 		tablePanelRef.value.loadTableData();
 	}
 }
+
 </script>
 
 <style lang="less" scoped>

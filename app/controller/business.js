@@ -3,7 +3,7 @@ module.exports = (app) => {
     return class BusinessController extends baseController {
         getProductList(ctx) {
             const { prodect_name: prodectName, price, page, size } = ctx.request.query;
-            let productList =[{
+            let productList = [{
                 prodect_id: 1,
                 prodect_name: `${ctx.projKey} 大前端面试宝典`,
                 price: 39.9,
@@ -31,6 +31,20 @@ module.exports = (app) => {
                 productList = productList.filter(item => item.price === Number(price));
             }
             this.success(ctx, productList, size, page, size);
+        }
+
+        create(ctx) {
+            const {
+                prodect_name: prodectName,
+                price,
+                inventory
+            } = ctx.request.body;
+            this.success(ctx, {
+                prodect_id: Date.now(),
+                prodect_name: prodectName,
+                price,
+                inventory,
+            });
         }
 
         remove(ctx) {

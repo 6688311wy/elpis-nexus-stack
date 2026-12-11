@@ -1,30 +1,75 @@
 <template>
-    <el-drawer
-    v-model="isShow"
-    direction="rtl"
-    :destroy-on-close="true"
-    :size="500"
-    ></el-drawer>
+    <el-drawer v-model="isShow" direction="rtl" :destroy-on-close="true" :size="500">
+        <template #header>
+            <h3 class="title">{{ title }}</h3>
+        </template>
+        <template #default>
+            <schema-form ref="schemaFormRef" v-loading="loading" :schema="components[name]?.schema"> </schema-form>
+        </template>
+        <template #footer>
+            <el-button type="primary" @click="save">{{ saveBtnText }}</el-button>
+        </template>
+    </el-drawer>
 </template>
 
 <script setup>
 //接收什么属性 props
-//释放什么事件 emit
-// 提供什么方法 defineExpose(function)
+//返回什么事件 emit
+//暴露什么方法 defineExpose(function)
+import { ElNotification } from 'element-plus';
+import $curl from '$common/curl.js';
 import { ref, inject } from 'vue';
+import schemaForm from '$widgets/schema-form/schema-form.vue';
 
-// 接受的参数
-const component = inject('schemaViewData');
+const { api, components } = inject('schemaViewData');
+const emit = defineEmits(['comoand']);
+
 const name = ref('createForm');
 const isShow = ref(false);
+const title = ref('');
+const saveBtnText = ref('');
+const schemaFormRef = ref(null);
+const loading = ref(false);
 
-const show = (rowData)=>{
+const show = (rowData) => {
+    const { config } = components.value[name.value];
+
+    title.value = config.title;
+    saveBtnText.value = config.saveBtnText;
     isShow.value = true;
-    console.log(rowData);
 }
 
+const close = () => {
+    isShow.value = false;
+}
 
-
+const save = async () => {
+    //校验表单是否符合规则
+    if (!schemaFormRef.value.validate()) {
+        return;
+    }
+    loading.value = true;
+    const data = schemaFormRef.value.getValue();
+    const res = await $curl({
+        method: 'post',
+        url: api.value,
+        data: {
+            ...data,
+        }
+    })
+    if (!res || !res.success) {
+        return
+    }
+    ElNotification.success({
+        title: '创建成功',
+        message: '创建成功',
+        type: 'success',
+    })
+    close();
+    emit('comoand', {
+        event: 'loadTableData',
+    });
+}
 
 defineExpose({
     name,
