@@ -70,8 +70,8 @@
                                                 api: '',
                                             },
                                             // 字段在不同动态 component 中相关配置,前缀对应 componentConfig 中的键值
-                                            // 如：componentConfig.createForm, 这里对应createFormConfig，字段在createForm 中相关配置
-                                            createFormConfig: {
+                                            // 如：componentConfig.createForm, 这里对应createFormOption，字段在createForm 中相关配置
+                                            createFormOption: {
                                                 ...eleComponentConfig, //标准 el-component-column 配置
                                                 comType: '', //控件类型 input/select/number/date...
                                                 visible: true, //是否在表单中显示，默认true，false时，表示不在表单中显示
@@ -80,10 +80,25 @@
 
                                                 // comType === 'select' 时，需要配置 enumList
                                                 enumList: [], //枚举列表
+                                            },
 
-                                            }
+                                            // 字段在编辑表单中相关配置
+                                            editFormOption: {
+                                                ...eleComponentConfig, //标准 el-component-column 配置
+                                                comType: '', //控件类型 input/select/number/date...
+                                                visible: true, //是否在表单中显示，默认true，false时，表示不在表单中显示
+                                                disabled: false, //是否禁用，默认false，true时，表示禁用该控件
+                                                default: '', //默认值
+
+                                                // comType === 'select' 时，需要配置 enumList
+                                                enumList: [], //枚举列表
+                                            },
+                                            
+                                            // 字段在详情面板中相关配置
+                                            detailPanelOption: {
+                                                ...eleComponentConfig, //标准 el-component-column 配置
+                                            },
                                         },
-                                        ...
                                     },
                                     required: [], //标记哪些字段是必填项
                                 },
@@ -124,7 +139,19 @@
                                     createForm: {
                                         title: '', //表单标题
                                         saveBtnText: '', //保存按钮文本
-                                    }
+                                    },
+                                    // edit-form 表单相关配置
+                                    editForm: {
+                                        mainKey: '', //表单主键，用于唯一标识要修改的对象
+                                        title: '', //表单标题
+                                        saveBtnText: '', //保存按钮文本
+                                    },
+                                    // detail-panel 表单相关配置
+                                    detailPanel: {
+                                        mainKey: '', //表单主键，用于唯一标识要修改的对象
+                                        title: '', //表单标题
+                                    },
+
                                     //支持用户动态扩展
                                 }, //模块组件
                             }, //schema模块的配置信息

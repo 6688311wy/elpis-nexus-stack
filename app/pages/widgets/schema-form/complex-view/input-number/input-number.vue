@@ -34,7 +34,7 @@ const ajv = inject('ajv');
 const props = defineProps({
     schemaKey: String,
     schema: Object,
-    model: Object, //用于获取当前的值
+    model: Number, //用于获取当前的值
 })
 const { schemaKey, schema } = toRefs(props);
 const { model } = toRefs(props); //用于获取当前的值
@@ -59,7 +59,7 @@ const initData = () => {
     if (maximum !== undefined) {
         ruleList.push(`最大值为 ${maximum}`);
     }
-    placeholder.value = ruleList.join('|');
+    placeholder.value = ruleList.join('、');
 
 }
 onMounted(() => {
@@ -124,10 +124,7 @@ defineExpose({
 </script>
 
 <style lang="less">
-:deep(.el-input-number .el-input-inner) {
+.component.el-input-number .el-input__inner {
    text-align: left;
-}
-:deep(.el-input-number.is-center .el-input__inner) {
-   align-items: flex-start;
 }
 </style>
