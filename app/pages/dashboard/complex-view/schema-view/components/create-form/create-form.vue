@@ -1,7 +1,7 @@
 <template>
     <el-drawer v-model="isShow" direction="rtl" :destroy-on-close="true" :size="500">
         <template #header>
-            <h3 class="title">{{ title }}</h3>
+            <h3>{{ title }}</h3>
         </template>
         <template #default>
             <schema-form ref="schemaFormRef" v-loading="loading" :schema="components[name]?.schema"> </schema-form>
@@ -22,7 +22,7 @@ import { ref, inject } from 'vue';
 import schemaForm from '$widgets/schema-form/schema-form.vue';
 
 const { api, components } = inject('schemaViewData');
-const emit = defineEmits(['comoand']);
+const emit = defineEmits(['command']);
 
 const name = ref('createForm');
 const isShow = ref(false);
@@ -44,6 +44,7 @@ const close = () => {
 }
 
 const save = async () => {
+    if (loading.value) { return; }
     //校验表单是否符合规则
     if (!schemaFormRef.value.validate()) {
         return;
@@ -57,6 +58,7 @@ const save = async () => {
             ...data,
         }
     })
+    loading.value = false;
     if (!res || !res.success) {
         return
     }
@@ -66,7 +68,7 @@ const save = async () => {
         type: 'success',
     })
     close();
-    emit('comoand', {
+    emit('command', {
         event: 'loadTableData',
     });
 }
