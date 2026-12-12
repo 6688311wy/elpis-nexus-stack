@@ -20,10 +20,17 @@ module.exports = {
                                 width: 200,
                                 'show-overflow-tooltip': true
                             },
+                            editFormOption: {
+                                comType: 'input',
+                                disabled: true,
+                            },
+                            detailPanelOption: {}
                         },
                         prodect_name: {
                             type: 'string',
                             label: '商品名称',
+                            maxLength: 20,
+                            minLength: 2,
                             tableOption: {
                                 width: 200,
                             },
@@ -33,11 +40,18 @@ module.exports = {
                             },
                             createFormOption: {
                                 comType: 'input',
-                            }
+                                default: '全栈课程',
+                            },
+                            editFormOption: {
+                                comType: 'input',
+                            },
+                            detailPanelOption: {}
                         },
                         price: {
                             type: 'number',
                             label: '商品价格',
+                            minimum: 30,
+                            maximum: 1000,
                             tableOption: {
                                 width: 200,
                             },
@@ -65,7 +79,11 @@ module.exports = {
                             },
                             createFormOption: {
                                 comType: 'inputNumber',
-                            }
+                            },
+                            editFormOption: {
+                                comType: 'inputNumber',
+                            },
+                            detailPanelOption: {}
                         },
                         inventory: {
                             type: 'number',
@@ -93,7 +111,25 @@ module.exports = {
                                         value: 300,
                                     },
                                 ]
-                            }
+                            },
+                            editFormOption: {
+                                comType: 'select',
+                                enumList: [
+                                    {
+                                        label: '100',
+                                        value: 100,
+                                    },
+                                    {
+                                        label: '200',
+                                        value: 200,
+                                    },
+                                    {
+                                        label: '300',
+                                        value: 300,
+                                    },
+                                ]
+                            },
+                            detailPanelOption: {}
                         },
                         create_time: {
                             type: 'string',
@@ -103,7 +139,8 @@ module.exports = {
                             },
                             searchOption: {
                                 comType: 'dateRange',
-                            }
+                            },
+                            detailPanelOption: {}
                         },
                     },
                     required: ['prodect_name'],
@@ -121,9 +158,20 @@ module.exports = {
                     }],
                     rowButtons: [
                         {
+                            label: '查看详情',
+                            eventKey: 'showComponent',
+                            type: 'primary',
+                            eventOption: {
+                                comName: 'detailPanel',
+                            },
+                        },
+                        {
                             label: '修改',
                             eventKey: 'showComponent',
                             type: 'warning',
+                            eventOption: {
+                                comName: 'editForm',
+                            },
                         },
                         {
                             label: '删除',
@@ -140,7 +188,16 @@ module.exports = {
                     createForm: {
                         title: '新增商品',
                         saveBtnText: '新增商品',
-                    }
+                    },
+                    editForm: {
+                        mainKey: 'prodect_id',
+                        title: '修改商品',
+                        saveBtnText: '修改商品',
+                    },
+                    detailPanel: {
+                        mainKey: 'prodect_id',
+                        title: '商品详情'
+                    },
                 },
             }
         },

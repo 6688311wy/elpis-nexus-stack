@@ -29,7 +29,7 @@ const ajv = inject('ajv');
 const props = defineProps({
     schemaKey: String,
     schema: Object,
-    model: Object, //用于获取当前的值
+    model: Number, //用于获取当前的值
 })
 const { schemaKey, schema } = toRefs(props);
 const { model } = toRefs(props); //用于获取当前的值
