@@ -21,6 +21,27 @@ const webpackConfig = merge.smart(baseConfig, {
         // 只清理 prod 产物目录，避免误删上层的 enter.*.tpl 模板
         clean: true,
     },
+    module: {
+		rules: [{
+			test: /\.css$/,
+			use: [
+				MiniCssExtractPlugin.loader,
+				`${require.resolve('happypack/loader')}?id=css`
+			]
+		}, {
+			test: /\.js$/,
+			include: [
+			  // 处理 elpis 目录
+				path.resolve(__dirname, '../../pages'),
+				// 处理 业务 目录
+				path.resolve(process.cwd(), './app/pages')
+			],
+			use: [
+				`${require.resolve('happypack/loader')}?id=js`
+			]
+		}]
+	},
+    
     // webpack不会有大量的hints信息，默认warning，关闭后可以提高打包速度
     // 关闭后，webpack会提示你检查代码，但是不会阻塞打包过程
     performance: {

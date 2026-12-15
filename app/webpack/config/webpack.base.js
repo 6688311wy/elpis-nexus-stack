@@ -12,7 +12,7 @@ const pageEntries = {};
 const htmlWebpackPlugins = [];
 
 //获取app/pages目录下所有入口文件（entry.xx.js）
-const entryList = path.resolve(process.cwd(), './app/pages/**/entry.*.js');
+const entryList = path.resolve(__dirname, '../../pages/pages/**/entry.*.js');
 glob.sync(entryList).forEach(file => {
     const entryName = path.basename(file, '.js');
     // pageName: entry.page1 -> page1
@@ -25,7 +25,7 @@ glob.sync(entryList).forEach(file => {
             //产物（最终模板）输出路径，需与 view controller 渲染路径一致：dist/enter.{page}.tpl
             filename: path.resolve(process.cwd(), './app/public/dist/', `enter.${pageName}.tpl`),
             // 指定要使用的模板文件（源模板实际文件名：app/view/entry.tpl）
-            template: path.resolve(process.cwd(), './app/view/entry.tpl'),
+            template: path.resolve(__dirname, '../../view/entry.tpl'),
             // 要注入的代码块
             chunks: [entryName],
         })
@@ -50,7 +50,7 @@ module.exports = {
                 test: /\.js$/,
                 include: [
                     // 只对业务代码进行 babel, 加快webpack打包速度
-                    path.resolve(process.cwd(), './app/pages'),
+                    path.resolve(__dirname, '../../pages'),
                 ],
                 use: {
                     loader: 'babel-loader',
@@ -84,10 +84,10 @@ module.exports = {
     resolve: {
         extensions: ['.js', '.vue', '.less', '.css'],
         alias: {
-            $pages: path.resolve(process.cwd(), './app/pages'),
-            $common: path.resolve(process.cwd(), './app/pages/common'),
-            $widgets: path.resolve(process.cwd(), './app/pages/widgets'),
-            $store: path.resolve(process.cwd(), './app/pages/store'),
+            $pages: path.resolve(__dirname, '../../pages'),
+            $common: path.resolve(__dirname, '../../pages/common'),
+            $widgets: path.resolve(__dirname, '../../pages/widgets'),
+            $store: path.resolve(__dirname, '../../pages/store'),
         },
     },
     // 配置webpack插件
