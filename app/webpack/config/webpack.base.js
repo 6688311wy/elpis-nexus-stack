@@ -12,7 +12,7 @@ const pageEntries = {};
 const htmlWebpackPlugins = [];
 
 //获取app/pages目录下所有入口文件（entry.xx.js）
-const entryList = path.resolve(__dirname, '../../pages/pages/**/entry.*.js');
+const entryList = path.resolve(__dirname, '../../pages/**/entry.*.js');
 glob.sync(entryList).forEach(file => {
     const entryName = path.basename(file, '.js');
     // pageName: entry.page1 -> page1
@@ -43,7 +43,7 @@ module.exports = {
             {
                 test: /\.vue$/,
                 use: {
-                    loader: 'vue-loader',
+                    loader: require.resolve('vue-loader'),
                 }
             },
             {
@@ -53,13 +53,13 @@ module.exports = {
                     path.resolve(__dirname, '../../pages'),
                 ],
                 use: {
-                    loader: 'babel-loader',
+                    loader: require.resolve('babel-loader'),
                 }
             },
             {
                 test: /\.(png|jpg?g|gif)(\?.+)?$/,
                 use: {
-                    loader: 'url-loader',
+                    loader: require.resolve('url-loader'),
                     options: {
                         limit: 300,
                         esModule: false,
@@ -68,15 +68,22 @@ module.exports = {
             },
             {
                 test: /\.css$/,
-                use: ['style-loader', 'css-loader'],
+                use: [
+                    require.resolve('style-loader'),
+                    require.resolve('css-loader'),
+                ],
             },
             {
                 test: /\.less$/,
-                use: ['style-loader', 'css-loader', 'less-loader'],
+                use: [
+                    require.resolve('style-loader'),
+                    require.resolve('css-loader'),
+                    require.resolve('less-loader'),
+                ],
             },
             {
                 test: /\.(eot|svg|ttf|woff|woff2)(\?\S*)?$/,
-                use: 'file-loader',
+                use: require.resolve('file-loader'),
             }
         ]
     },

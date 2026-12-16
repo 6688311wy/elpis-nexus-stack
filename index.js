@@ -1,8 +1,5 @@
 // 引入elpis-core
 const ElpisCore = require('./elpis-core');
-// 引入前端工程化配置
-const FEBuildDev = require('./app/webpack.dev.js');
-const FEBuildProd = require('./app/webpack/prod.js');
 
 
 /**
@@ -13,13 +10,14 @@ const FEBuildProd = require('./app/webpack/prod.js');
 module.exports = {
     /**
      * 编译构建前端工程
-     * @param env 环境变量， dev/production
+     * @param env 环境变量， local/production
      */
     frontendBuild(env) {
+        // 前端工程化模块按需加载，避免仅启动服务时加载 webpack 工具链
         if (env === 'local') {
-            FEBuildDev();
+            require('./app/webpack/dev.js')();
         } else if (env === 'production') {
-            FEBuildProd();
+            require('./app/webpack/prod.js')();
         }
     },
 

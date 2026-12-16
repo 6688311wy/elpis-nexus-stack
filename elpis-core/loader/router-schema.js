@@ -46,6 +46,6 @@ module.exports = (app) => {
             ...require(path.resolve(file)),
         }
     };
-    app.routerSchema = routerSchema;
+    app.routerSchemas = routerSchema;
 
 }
