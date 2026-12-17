@@ -20,7 +20,7 @@
 //返回什么事件 emit
 //暴露什么方法 defineExpose(function)
 import { ref, inject } from 'vue';
-import $curl from '$common/curl.js';
+import $curl from '$elpisCommon/curl.js';
 
 const { api, components } = inject('schemaViewData');
 

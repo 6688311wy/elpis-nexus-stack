@@ -1,4 +1,4 @@
-import boot from '$pages/boot.js';
+import boot from '$elpisPages/boot.js';
 import Dashboard from './dashboard.vue';
 
 const routes = [];

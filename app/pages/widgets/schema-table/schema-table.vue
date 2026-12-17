@@ -29,7 +29,7 @@
 </template>
 <script setup>
 import { ref, toRefs, onMounted, computed, watch, nextTick } from 'vue';
-import $curl from '$common/curl.js';
+import $curl from '$elpisCommon/curl.js';
 const props = defineProps({
     /** schema 表格配置 */
     schema: Object,

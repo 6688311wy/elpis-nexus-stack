@@ -2,7 +2,7 @@ import { createApp } from 'vue';
 // 引入elementUI组件库
 import elementUI from 'element-plus';
 import 'element-plus/theme-chalk/index.css'; // 引入elementUI组件库的样式
-import pinia from '$store'; // 引入 pinia 状态管理库
+import pinia from '$elpisStore'; // 引入 pinia 状态管理库
 import './asserts/custom.css'; // 引入自定义样式文件
 import 'element-plus/theme-chalk/dark/css-vars.css' // 引入elementUI组件库的暗黑主题样式
 
