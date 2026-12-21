@@ -17,9 +17,9 @@
 //返回什么事件 emit
 //暴露什么方法 defineExpose(function)
 import { ElNotification } from 'element-plus';
-import $curl from '$common/curl.js';
+import $curl from '$elpisCommon/curl.js';
 import { ref, inject } from 'vue';
-import schemaForm from '$widgets/schema-form/schema-form.vue';
+import schemaForm from '$elpisWidgets/schema-form/schema-form.vue';
 
 const { api, components } = inject('schemaViewData');
 const emit = defineEmits(['command']);

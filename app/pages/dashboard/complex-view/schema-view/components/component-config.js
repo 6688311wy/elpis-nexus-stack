@@ -3,7 +3,12 @@
 import CreateForm from './create-form/create-form.vue';
 import EditForm from './edit-form/edit-form.vue';
 import DetailPanel from './detail-panel/detail-panel.vue';
-const componentConfig = {
+
+// 业务拓展component配置
+import BusinessComponentConfig from '$businessComponentConfig';
+
+
+const ComponentConfig = {
     createForm: {
         component: CreateForm
     },
@@ -14,4 +19,7 @@ const componentConfig = {
         component: DetailPanel
     }
 }
-export default componentConfig;
+export default {
+    ...ComponentConfig,
+    ...BusinessComponentConfig
+}
