@@ -17,14 +17,24 @@ const path = require('path');
 const { sep } = path;
 
 module.exports = (app) => {
-    //读取 app/extend/**.js  下的所有文件
-    //const extends = require('./extend'); //等于下面的代码
-    const extendPath = path.resolve(app.businessPath, `.${sep}extend`);
-    const fileList = glob.sync(path.resolve(extendPath, `.${sep}**${sep}**.js`));
-
-    //  遍历所有文件目录，把内容加载到app.extend下
     const extend = {};
-    fileList.forEach(file => {
+    //读取 elpis/app/extend/**.js  下的所有文件
+    const elpisExtendPath = path.resolve(__dirname, `..${sep}..${sep}app${sep}extend`);
+    const elpisFileList = glob.sync(path.resolve(elpisExtendPath, `.${sep}**${sep}**.js`));
+    elpisFileList.forEach(file => {
+        handleFile(file);
+    });
+
+    //读取 业务/app/extend/**.js  下的所有文件
+    //const extends = require('./extend'); //等于下面的代码
+    const businessExtendPath = path.resolve(app.businessPath, `.${sep}extend`);
+    const businessFileList = glob.sync(path.resolve(businessExtendPath, `.${sep}**${sep}**.js`));
+    businessFileList.forEach(file => {
+        handleFile(file);
+    });
+
+    //  把内容加载到app.extend下
+    function handleFile(file) {
         // 提取文件名称
         let name = path.resolve(file);
         // 截取路径 app/extend/custom-extend.js ==> custom-extend
@@ -43,7 +53,7 @@ module.exports = (app) => {
         // 挂载extend 到内存 app 对象中
         app[name] = require(path.resolve(file))(app);
 
-    });
+    };
 
     app.extends = extend;
 }

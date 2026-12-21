@@ -12,10 +12,10 @@
 import { ref, onMounted } from 'vue';
 import zhCn from 'element-plus/es/locale/lang/zh-cn'; // 引入中文语言包
 import HeaderView from './complex-view/header-view/header-view.vue';
-import $curl from '$common/curl.js';
+import $curl from '$elpisCommon/curl.js';
 import { useRoute, useRouter } from 'vue-router';
-import { useProjectStore } from '$store/project.js'
-import { useMenuStore } from '$store/menu.js'
+import { useProjectStore } from '$elpisStore/project.js'
+import { useMenuStore } from '$elpisStore/menu.js'
 
 const route = useRoute();
 const router = useRouter();
